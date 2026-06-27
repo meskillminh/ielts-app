@@ -2,25 +2,34 @@ import { useState, useMemo } from 'react';
 import { getReferenceSections } from './referenceMeta';
 import { ReferenceSection } from './referenceSections';
 
-// One scrollable page that merges every lesson's Reference Guide content,
-// with quick search, category filter, and section-type filter for fast review.
-const QuickReview = ({ lessons }) => {
+// One scrollable page that merges reference-guide content for a set of lessons,
+// with quick search and a section-type filter. Used as separate Speaking / Writing tabs.
+// Props:
+//   lessons     - full lesson list
+//   categories  - which lesson categories this tab covers (e.g. ['Speaking'])
+//   heading     - page title
+const QuickReview = ({ lessons, categories = [], heading = 'Quick Review' }) => {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
+  const [subCategory, setSubCategory] = useState('All');
   const [sectionType, setSectionType] = useState('all');
   const [collapsed, setCollapsed] = useState({});
 
-  // Only lessons that actually have reference content
+  // Lessons in scope (matching categories) that actually have reference content
   const reviewable = useMemo(
     () => lessons
+      .filter(l => categories.length === 0 || categories.includes(l.category))
       .map(l => ({ lesson: l, sections: getReferenceSections(l) }))
       .filter(x => x.sections.length > 0),
-    [lessons]
+    [lessons, categories]
   );
 
-  const categories = ['All', ...Array.from(new Set(reviewable.map(x => x.lesson.category)))];
+  // Sub-category chips only matter if this tab spans more than one category
+  const subCategories = useMemo(() => {
+    const present = Array.from(new Set(reviewable.map(x => x.lesson.category)));
+    return present.length > 1 ? ['All', ...present] : [];
+  }, [reviewable]);
 
-  // Union of section types across all lessons (for the section-type filter)
+  // Union of section types across in-scope lessons (for the section-type filter)
   const sectionTypes = useMemo(() => {
     const seen = new Map();
     reviewable.forEach(x => x.sections.forEach(s => { if (!seen.has(s.id)) seen.set(s.id, s); }));
@@ -30,10 +39,9 @@ const QuickReview = ({ lessons }) => {
   const q = query.trim().toLowerCase();
 
   const filtered = reviewable
-    .filter(x => category === 'All' || x.lesson.category === category)
+    .filter(x => subCategories.length === 0 || subCategory === 'All' || x.lesson.category === subCategory)
     .map(x => {
-      // Restrict to one section type if selected
-      let secs = sectionType === 'all' ? x.sections : x.sections.filter(s => s.id === sectionType);
+      const secs = sectionType === 'all' ? x.sections : x.sections.filter(s => s.id === sectionType);
       return { ...x, secs };
     })
     .filter(x => x.secs.length > 0)
@@ -54,7 +62,7 @@ const QuickReview = ({ lessons }) => {
       <div className="reference-intro">
         <div className="reference-intro-icon">⚡</div>
         <div>
-          <h3>Quick Review — All Reference Guides</h3>
+          <h3>{heading}</h3>
           <p>Every lesson's templates, banks and toolboxes on one page. Search or filter, then scan.</p>
         </div>
       </div>
@@ -68,11 +76,13 @@ const QuickReview = ({ lessons }) => {
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
-        <div className="qr-chip-row">
-          {categories.map(c => (
-            <button key={c} className={`qr-chip ${category === c ? 'active' : ''}`} onClick={() => setCategory(c)}>{c}</button>
-          ))}
-        </div>
+        {subCategories.length > 0 && (
+          <div className="qr-chip-row">
+            {subCategories.map(c => (
+              <button key={c} className={`qr-chip ${subCategory === c ? 'active' : ''}`} onClick={() => setSubCategory(c)}>{c}</button>
+            ))}
+          </div>
+        )}
         <div className="qr-chip-row">
           {sectionTypes.map(s => (
             <button key={s.id} className={`qr-chip ${sectionType === s.id ? 'active' : ''}`} onClick={() => setSectionType(s.id)}>
