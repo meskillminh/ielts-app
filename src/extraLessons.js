@@ -224,9 +224,126 @@ export const speakingLesson6 = {
   ]
 };
 
+export const speakingLesson7 = {
+  id: 's7',
+  title: 'Lesson 7: Trả lời câu hỏi quá khứ',
+  category: 'Speaking',
+  summary: [
+    "Nhận diện câu hỏi quá khứ: 'Did you...?', 'When you were a child/younger...?', 'How often did you...?', 'In your school days...?'.",
+    "Dùng công thức 3 bước A-R-C: ANSWER (trả lời trực tiếp ở quá khứ đơn) → REASON/DETAIL (ai, ở đâu, khi nào, làm gì) → CONTRAST (so sánh với hiện tại để tạo đòn bẩy ngữ pháp).",
+    "Thay 'When I was young / In the past' bằng collocations tự nhiên: 'back to the time when I was a kid', 'in my childhood days', 'if my memory serves me right'.",
+    "Diễn tả thói quen cũ bằng 'used to + V' (giờ không làm nữa) và 'would + V' (hồi ức, lặp lại). Chuyển thời gian bằng 'but things are different now', 'now that I'm older', 'but that's no longer the case'.",
+    "Phát âm đuôi -ed: sau /t/ hoặc /d/ đọc là /ɪd/; các trường hợp còn lại bật nhẹ /t/ hoặc /d/."
+  ],
+  structures: [
+    { name: 'A-R-C Step 1: ANSWER', formula: 'Direct answer (Past Simple) + back to the time when I was...', example: 'To be honest, I was a huge fan of building blocks, back to the time when I was a kid.' },
+    { name: 'A-R-C Step 2: REASON/DETAIL', formula: 'I vividly remember I would + V (who / where / when / activity)', example: 'I vividly remember I would spend hours on the living room floor trying to assemble castles.' },
+    { name: 'A-R-C Step 3: CONTRAST', formula: 'But things are different now / Now that I’m older, ... + present', example: 'Now that I’m older, I don’t have much time for toys anymore, and that’s no longer the case.' },
+    { name: 'Used to + V (thói quen đã bỏ)', formula: 'I used to + V-inf', example: 'I used to be a big fan of badminton when I was young.' },
+    { name: 'Would + V (hồi ức, lặp lại)', formula: 'I would + V-inf', example: 'Every afternoon, my neighbour and I would set up a net and play until it got dark.' }
+  ],
+  vocabulary: [
+    { word: 'back to the time when I was...', pronunciation: '/bæk tu ðə taɪm/', definition: 'hồi xưa khi tôi còn...', example: 'Back to the time when I was a student, science was a required subject.', type: 'phrase' },
+    { word: 'if my memory serves me right', pronunciation: '/ɪf maɪ ˈmeməri/', definition: 'nếu tôi nhớ không nhầm', example: 'If my memory serves me right, I started learning English at the age of ten.', type: 'phrase' },
+    { word: 'used to + V', pronunciation: '/juːst tu/', definition: 'đã từng làm gì (giờ không còn)', example: 'I used to struggle with Physics because it was so abstract.', type: 'structure' },
+    { word: 'would + V', pronunciation: '/wʊd/', definition: 'thường làm gì (hồi ức, lặp lại)', example: 'I would lose track of time whenever I was in the library.', type: 'structure' },
+    { word: 'hold a special place in my heart', pronunciation: '/həʊld ə ˈspeʃl pleɪs/', definition: 'chiếm một vị trí đặc biệt trong tim', example: 'That old primary school still holds a special place in my heart.', type: 'idiom' },
+    { word: 'vividly remember', pronunciation: '/ˈvɪvɪdli rɪˈmembə/', definition: 'nhớ rất rõ, nhớ như in', example: 'I still vividly remember the first time my dad bought me a bicycle.', type: 'phrase' },
+    { word: 'be deeply attached to', pronunciation: '/əˈtætʃt/', definition: 'gắn bó sâu sắc với', example: 'I was deeply attached to my childhood bedroom.', type: 'phrase' },
+    { word: 'look back on ... with nostalgia', pronunciation: '/nɒˈstældʒə/', definition: 'nhìn lại... với sự hoài niệm', example: 'Now that I’m older, I often look back on my school days with nostalgia.', type: 'phrase' },
+    { word: 'unforgettable memories', pronunciation: '/ˌʌnfəˈɡetəbl/', definition: 'những kỷ niệm không thể quên', example: 'Those school memories remain unforgettable.', type: 'phrase' },
+    { word: 'spend hours (V-ing)', pronunciation: '/spend ˈaʊəz/', definition: 'dành hàng giờ làm gì', example: 'I spent hours playing video games with my cousins.', type: 'phrase' },
+    { word: 'drift apart', pronunciation: '/drɪft əˈpɑːt/', definition: 'xa cách dần, không còn thân thiết', example: 'We used to be best friends, but over time we drifted apart.', type: 'phrasal verb' },
+    { word: 'lose touch with', pronunciation: '/luːz tʌtʃ/', definition: 'mất liên lạc với ai', example: 'Unfortunately, I’ve lost touch with many of my classmates.', type: 'phrase' },
+    { word: 'be obsessed with', pronunciation: '/əbˈsest/', definition: 'cực kỳ mê mẩn, cuồng thứ gì', example: 'I was totally obsessed with cartoon channels back then.', type: 'phrase' },
+    { word: 'grow out of something', pronunciation: '/ɡrəʊ aʊt əv/', definition: 'lớn lên và không còn thích nữa', example: 'I used to love comic books, but I grew out of them in high school.', type: 'phrasal verb' },
+    { word: 'shift my preference to', pronunciation: '/ʃɪft maɪ ˈprefərəns/', definition: 'chuyển sở thích sang', example: 'Things are different now — I have shifted my preference to healthy food.', type: 'phrase' },
+    { word: 'undergo a lot of changes', pronunciation: '/ˌʌndəˈɡəʊ/', definition: 'trải qua nhiều thay đổi (nơi chốn/vật)', example: 'My hometown has undergone a lot of changes over the last few years.', type: 'phrase' },
+    { word: 'have a knack for something', pronunciation: '/næk/', definition: 'có năng khiếu về cái gì', example: 'I realised early on that I had a knack for languages.', type: 'phrase' },
+    { word: 'lose track of time', pronunciation: '/luːz træk əv taɪm/', definition: 'quên hết thời gian', example: 'We were chatting so much that we completely lost track of time.', type: 'idiom' },
+    { word: 'have a blast', pronunciation: '/hæv ə blɑːst/', definition: 'có một khoảng thời gian cực vui', example: 'We went to a concert last Friday and we really had a blast.', type: 'idiom' },
+    { word: 'be snowed under with work', pronunciation: '/snəʊd ˈʌndə/', definition: 'ngập đầu trong công việc', example: 'I couldn’t do much last weekend because I was snowed under with work.', type: 'idiom' }
+  ],
+  topicSections: [
+    {
+      name: 'Công thức A-R-C (Answer – Reason – Contrast)',
+      questions: [
+        {
+          question: 'Khung trả lời mọi câu hỏi quá khứ',
+          template: "1. ANSWER: Trả lời trực tiếp (Past Simple) + mốc thời gian.\n2. REASON/DETAIL: Thêm chi tiết — ai, ở đâu, khi nào, hoạt động gì (used to / would).\n3. CONTRAST: So sánh với hiện tại để khoe ngữ pháp.",
+          options: {
+            'Bước 1 – Mở đầu thời gian': ['back to the time when I was a kid/student', 'in my childhood days', 'a couple of years back', 'if my memory serves me right'],
+            'Bước 2 – Thói quen cũ': ['I used to + V', 'I would + V', 'I was a huge fan of...', 'I spent hours V-ing'],
+            'Bước 3 – Chuyển sang hiện tại': ['But things are different now, ...', 'Now that I’m older, ...', 'But that’s no longer the case', 'But I don’t really do that anymore']
+          }
+        }
+      ]
+    },
+    {
+      name: 'Bộ chủ đề luyện tập (Part 1 – Past)',
+      questions: [
+        {
+          question: 'School & Education / Experiences / Recent Events / Home',
+          template: "Áp dụng A-R-C cho các nhóm câu hỏi quá khứ thường gặp. Mỗi câu: trả lời → chi tiết → đối chiếu hiện tại.",
+          options: {
+            'School & Education': ['What was your favourite subject at school?', 'Did you like your high school?', 'Who was your favourite teacher?'],
+            'Experiences (lần đầu)': ['Do you remember your first phone?', 'When did you start learning English?', 'Can you remember the first time you used a computer?'],
+            'Recent Events': ['When was the last time you went to a cinema/museum?', 'Did you do anything special on your last birthday?', 'What was the last gift you received?'],
+            'Home & Living': ['Did you live in a house or an apartment when you were younger?', 'Have you always lived in the same town?', 'How has your hometown changed since you were a child?']
+          }
+        }
+      ]
+    }
+  ],
+  referenceCards: {
+    title: 'Vocabulary Toolkit — Collocations theo ngữ cảnh quá khứ',
+    description: 'Thay các cụm nhàm chán bằng collocations tự nhiên. Mỗi nhóm dùng cho một loại câu hỏi quá khứ.',
+    tabLabel: '📚 Toolkit',
+    groups: [
+      { label: '🕙 Bối cảnh & Thời gian', color: '#4f8cff', items: ['back to the time when I was...', 'in my childhood days', 'a couple of years back', 'a few years ago', 'if I remember correctly'], example: 'In my childhood days, I would visit my grandparents every summer.' },
+      { label: '🔁 Thói quen cũ', color: '#a855f7', items: ['used to + V (giờ không làm nữa)', 'would + V (hồi ức, lặp lại)', 'was/were a huge fan of...'], example: 'I used to be a huge fan of badminton, and I would play every afternoon.' },
+      { label: '⏭️ Từ nối chuyển thời gian', color: '#f59e0b', items: ['But things are different now, ...', 'Now that I’m older, ...', 'But that’s no longer the case', 'But I don’t really do that anymore'], example: 'Now that I’m older, I no longer have time for video games.' },
+      { label: '❤️ Kỷ niệm & Cảm xúc', color: '#ec4899', items: ['hold a special place in my heart', 'vividly / clearly remember', 'be deeply attached to', 'look back on ... with nostalgia', 'unforgettable / priceless memories'], example: 'That old school still holds a special place in my heart.' },
+      { label: '🏃 Động từ mở rộng ý', color: '#22c55e', items: ['spend hours V-ing', 'drift apart (from someone)', 'lose touch with someone', 'be obsessed with', 'pester someone for something'], example: 'I spent hours building Lego, but over time my friends and I drifted apart.' },
+      { label: '🔄 Diễn tả sự thay đổi', color: '#14b8a6', items: ['over time', 'as time went by', 'grow out of something', 'shift my preference to', 'undergo a lot of changes (nơi chốn)'], example: 'As time went by, I grew out of comic books and shifted my preference to novels.' },
+      { label: '🏫 School & Past (bảng 1)', color: '#60a5fa', items: ['have a knack for something', 'struggle with a subject', 'excel at something', 'lose track of time', 'have a passion for sth'], example: 'I had a knack for languages but used to struggle with Physics.' },
+      { label: '✨ Experiences (bảng 2)', color: '#c084fc', items: ['vividly remember sth', 'mark a milestone', 'broaden one’s horizons', 'be blown away by sth', 'take up a hobby'], example: 'That internship really broadened my horizons.' },
+      { label: '🎉 Recent Past (bảng 3)', color: '#fbbf24', items: ['mark a special occasion', 'treat oneself to something', 'have a low-key celebration', 'catch up with someone', 'go on a shopping spree', 'have a blast', 'be snowed under with work'], example: 'I treated myself to a spa day to mark the special occasion of my birthday.' },
+      { label: '🏠 Home & Hometown (bảng 4)', color: '#34d399', items: ['be located in a residential area', 'undergo a transformation', 'be within walking distance', 'be densely populated', 'settle down in a place', 'undergo rapid modernization', 'a concrete jungle'], example: 'My old house was located in a quiet residential area within walking distance of the park.' }
+    ]
+  },
+  practiceExamples: [
+    {
+      question: 'Toys — What toys did you like to play with when you were a child?',
+      bands: [
+        { band: '6.5', answer: '[ANSWER] To be honest, I was a huge fan of building blocks, especially Lego, back to the time when I was a kid. [REASON/DETAIL] I vividly remember I would spend hours on the living room floor trying to assemble castles or spaceships. [CONTRAST] Now that I’m older, I don’t have much time for toys anymore, and that’s no longer the case as I now prefer digital games on my phone.' }
+      ]
+    },
+    {
+      question: 'Sports — What sports did you play when you were younger?',
+      bands: [
+        { band: '6.5', answer: '[ANSWER] Back to the time when I was young, I used to be a big fan of badminton. [REASON/DETAIL] Every afternoon after school, my neighbour and I would set up a net in front of my house and play until it got dark. [CONTRAST] But I don’t really do that anymore. I’m usually up to my ears in work these days, so I just go to the gym twice a week to stay in shape instead.' }
+      ]
+    },
+    {
+      question: 'Science Class — Did you like science classes at school? (fill-in model)',
+      bands: [
+        { band: '6.5', answer: 'Yes, I did. Back to the time when I was a student, science was a required subject. I vividly remember I used to love doing chemistry experiments in the lab with my friends. Now that I’m older, I work in a completely different field, so I rarely deal with science, but those school memories remain unforgettable.' }
+      ]
+    }
+  ],
+  homeworkQuestions: [
+    'Did you often go to the cinema when you were younger? (Answer / Reason-Detail / Contrast)',
+    'Do you remember your first phone? Who bought it for you?',
+    'When was the last time you travelled to a new place?',
+    'How has your hometown changed since you were a child? (use undergo rapid modernization, high-rise buildings)',
+    'Can you remember the first time you used a computer?'
+  ]
+};
+
 export const extraWritingLesson4 = {
   id: 104,
-  title: 'Lesson 4: Line Graph (Enriched)',
+  title: 'Lesson 4 - Line Graph',
   category: 'Writing',
   essayStructure: {
     introduction: "The line graph illustrates the number of / the amount of / the percentage of + (object) + over the period from (start year) to (end year).",
@@ -271,6 +388,21 @@ export const extraWritingLesson4 = {
     { wrong: "quantity of people", right: "number of people", rule: "'quantity' used for goods/freight, not people" },
     { wrong: "goods is", right: "goods are / amount of goods is", rule: "goods is plural, but amount of goods is singular" }
   ],
+  referenceCards: {
+    title: 'Overview & Body Toolkit (Line Graph)',
+    description: '6 mẫu câu cho câu Overview thứ 2 (điểm nổi bật) + từ nối chuyển đối tượng trong thân bài. KHÔNG dùng số liệu ở Overview.',
+    tabLabel: '📚 Overview Bank',
+    groups: [
+      { label: 'Case 1 — A cao nhất', color: '#22c55e', items: ['It is also clear that A recorded the highest figures throughout the period / during most of the period.'] },
+      { label: 'Case 2 — A vượt trội hẳn', color: '#16a34a', items: ['It is noticeable that A was far higher than all the other categories.'] },
+      { label: 'Case 3 — A thấp nhất', color: '#ef4444', items: ['It is also clear that A remained the lowest category over the entire timeframe.'] },
+      { label: 'Case 4 — A thấp vượt trội', color: '#dc2626', items: ['It is also clear that A was far lower than the other groups.'] },
+      { label: 'Case 5 — A đổi ngôi (thấp→cao nhất)', color: '#a855f7', items: ['Another key point is that A, which started with the smallest figure, later became the leading category.'] },
+      { label: 'Case 6 — A thay đổi đáng kể nhất', color: '#f59e0b', items: ['A experienced / saw / witnessed / recorded the most significant change.', 'X was the most popular means of transport / place throughout the period.'] },
+      { label: '🔗 Từ nối thân bài', color: '#4f8cff', items: ['By contrast / In contrast (tương phản)', 'Similarly / Likewise (tương đồng)', 'Meanwhile (không tương phản, không tương đồng)', 'Regarding the remaining categories...'], example: 'By contrast, pipeline transport was the least popular mode throughout the period.' },
+      { label: '🧩 Paraphrase “namely”', color: '#14b8a6', items: ['liệt kê đối tượng → số + danh từ', 'số + danh từ → số + different + paraphrase', 'số + danh từ → ..., namely + liệt kê, from… to…', 'AMONG (cao nhất trong N đối tượng)', 'CONSISTENTLY + V/Adj (luôn cao/thấp nhất)', 'remained unchanged until [year] / by the end of the period'], example: 'four different modes of transport, namely road, rail, water and pipeline.' }
+    ]
+  },
   practiceExamples: [
     {
       question: 'Line graph: Average CO2 emissions per person in 4 countries (1967-2007)',

@@ -232,7 +232,7 @@ export const vocabularyLesson = {
 export const pronunciationLesson = {
   id: 'speak_pron',
   category: 'Speaking',
-  title: 'Lesson 7 - Pronunciation & Connected Speech',
+  title: 'Bonus - Pronunciation & Connected Speech',
   summary: [
     "4 lỗi phát âm lớn của người Việt: (1) NUỐT phụ âm cuối, (2) âm /θ/ /ð/, (3) sai trọng âm từ, (4) nói rời từng từ (thiếu nối âm).",
     "Phụ âm cuối (-s, -ed, -t, -k, -d) PHẢI bật ra — tiếng Việt thường không có âm cuối nên hay bị nuốt, gây mất nghĩa (rice/right/ride).",

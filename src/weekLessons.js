@@ -5,7 +5,7 @@
 export const writingLessonParaphrase = {
   id: 'write_5',
   category: 'Writing',
-  title: 'Lesson 5 - Paraphrasing (Mở bài)',
+  title: 'Bonus - Paraphrasing (Mở bài)',
   summary: [
     "Mở bài = viết lại (paraphrase) đề bài bằng từ và cấu trúc khác. TUYỆT ĐỐI không chép lại nguyên văn đề bài.",
     "CÁCH 1 — Đổi cách diễn giải danh từ ghép: [N1 N2] → the [N2] of [N1] (land area → the area of land; a US school → a school in the US).",
@@ -197,7 +197,7 @@ export const writingLessonParaphrase = {
 export const writingLessonTimeCharts = {
   id: 'write_6',
   category: 'Writing',
-  title: 'Lesson 6 - Time Charts (Bar/Table/Dự đoán)',
+  title: 'Lesson 5 - Time Charts (Bar/Table/Dự đoán)',
   summary: [
     "Bar chart & table theo thời gian được mô tả như line graph: vẫn là Subject + Trend + Degree + Number + Time.",
     "Paraphrase đối tượng linh hoạt: households owning no car = households without cars = car-free households; single-car households = households owning one car.",
@@ -286,5 +286,83 @@ export const writingLessonTimeCharts = {
   homeworkQuestions: [
     "TABLE: food consumption per person weekly in a European country in 1992, 2002 and 2012 — write the Introduction + Overview (Vegetables = nhóm cao nhất; meat là ngoại lệ).",
     "Rewrite the Band 5 car-ownership essay above to Band 7 using the Time Toolbox and the dominant-category point."
+  ]
+};
+
+// Lesson 6 - Comparison charts, sourced from "Lesson 6 - Comparison Full.docx".
+// Dùng cho biểu đồ KHÔNG có nhiều năm: 1 năm (Past Simple) hoặc không có năm (Present) -> SO SÁNH thay vì xu hướng.
+export const writingLessonComparison = {
+  id: 'write_cmp',
+  category: 'Writing',
+  title: 'Lesson 6 - Comparison (So sánh)',
+  summary: [
+    "Nhìn đề trước: nhiều năm (2+) → mô tả XU HƯỚNG (tăng/giảm); chỉ 1 năm (quá khứ đơn) hoặc không thấy năm (hiện tại đơn) → SO SÁNH.",
+    "5 loại so sánh: so sánh hơn, so sánh tương phản (While/Whereas/Meanwhile), so sánh nhất, so sánh bằng, và so sánh gấp (times / -fold / double).",
+    "Số liệu phần trăm (biểu đồ tròn): [đối tượng] + account for / constitute / make up / occupy + X% of the total.",
+    "Overview so sánh có 3 yếu tố: (1) Max/Min — ưu tiên Max; (2) điểm chung của các nhóm; (3) độ chênh lệch lớn nhất. Cho 2 câu: 'Overall, ...' rồi 'Additionally, ...'.",
+    "Cấu trúc nâng cao: far exceed / greatly surpass, outnumber, the dominant category, standing in stark contrast to, the reverse was true for..."
+  ],
+  structures: [
+    { id: 61, name: "So sánh hơn (comparative)", formula: "A was higher than that of B, with X% and Y% respectively.", example: "The percentage of female teachers was higher than that of male teachers, with 90% and 10% respectively." },
+    { id: 62, name: "So sánh tương phản (contrast)", formula: "While / Whereas / Meanwhile / By contrast / As opposed to + mệnh đề.", example: "There were 90% female teachers, whereas the figure for males was only 10%." },
+    { id: 63, name: "So sánh nhất (superlative)", formula: "A was the highest / lowest among the given categories, with X% · ranked first / last, with X%.", example: "Dancing recorded the highest participation rate among girls, with around 25%." },
+    { id: 64, name: "So sánh bằng (equal)", formula: "A was as high as B · the figures were (nearly) the same / equal / identical, with X%.", example: "The figures for males and females were nearly identical, with about 8% each." },
+    { id: 65, name: "So sánh gấp (multiples)", formula: "A was [number] times as high as B · [number]-fold higher · double / treble / triple.", example: "The proportion of girls who danced was over twelve times as high as that of boys." },
+    { id: 66, name: "Phần trăm – biểu đồ tròn", formula: "[Đối tượng] + account for / constitute / make up / occupy + X% of the total (+ N).", example: "International students make up 20% of the total student population." }
+  ],
+  vocabulary: [
+    { id: 6601, word: "respectively", pronunciation: "/rɪˈspektɪvli/", definition: "lần lượt là", example: "Male and female rates were 8% and 5% respectively.", type: "adv" },
+    { id: 6602, word: "the former / the latter", pronunciation: "/ˈfɔːmə/ /ˈlætə/", definition: "cái trước / cái sau (đã nhắc)", example: "90% for the former and 10% for the latter.", type: "phrase" },
+    { id: 6603, word: "far exceed / greatly surpass", pronunciation: "/ɪkˈsiːd/", definition: "vượt xa (con số/lượng)", example: "The number of girls dancing far exceeded that of boys.", type: "verb" },
+    { id: 6604, word: "outnumber", pronunciation: "/ˌaʊtˈnʌmbə/", definition: "đông hơn (người/đếm được)", example: "Female participants outnumbered their male counterparts in three out of four activities.", type: "verb" },
+    { id: 6605, word: "the dominant / primary category", pronunciation: "/ˈdɒmɪnənt/", definition: "nhóm chiếm ưu thế, chủ yếu", example: "Dancing was the dominant cultural activity among Australian girls.", type: "phrase" },
+    { id: 6606, word: "standing in stark contrast to", pronunciation: "/stɑːk ˈkɒntrɑːst/", definition: "ngược lại hoàn toàn với", example: "25% of girls enjoyed dancing, standing in stark contrast to only 2% of boys.", type: "phrase" },
+    { id: 6607, word: "the reverse was true for", pronunciation: "/rɪˈvɜːs/", definition: "điều ngược lại đúng với...", example: "The reverse was true for boys, who preferred musical instruments.", type: "phrase" },
+    { id: 6608, word: "their male/female counterparts", pronunciation: "/ˈkaʊntəpɑːts/", definition: "những người cùng vai (giới còn lại)", example: "Girls were more active than their male counterparts.", type: "phrase" },
+    { id: 6609, word: "account for", pronunciation: "/əˈkaʊnt fɔː/", definition: "chiếm (bao nhiêu %)", example: "Agriculture accounts for 15% of the total land use.", type: "phrase" },
+    { id: 6610, word: "as opposed to", pronunciation: "/əˈpəʊzd/", definition: "trái ngược với", example: "90% were women, as opposed to a mere 10% who were men.", type: "phrase" }
+  ],
+  essayStructure: {
+    introduction: "Paraphrase đề bằng 1 trong 2 cách. CÁCH 1 (tìm đơn vị): The [unit: percentage/proportion/number/amount] of + [main subject] + [chi tiết] + [thời gian]. CÁCH 2 (synonyms + word form): household = family; expenditure = spending; show = illustrate = detail. VD: 'The given pie charts detail the percentage of money spent on five household sectors in Japan and Malaysia in 2010.'",
+    overview: "2 câu, KHÔNG số liệu. 'Overall, ...' — đối tượng nào trội hơn ở phần lớn các nhóm. 'Additionally, ...' — chọn 1 trong 3: Max/Min của từng đối tượng, điểm chung các nhóm, hoặc nhóm có chênh lệch lớn nhất.",
+    body1: "So sánh dữ liệu của 2 đối tượng trong 1–2 nhóm đầu. 'Looking at + nhóm đầu tiên, ...' + dùng cấu trúc so sánh hơn/nhất/gấp.",
+    body2: "So sánh các nhóm còn lại: 'Regarding the remaining categories...'. Dùng từ nối tương phản/tương đồng để liên kết.",
+    target: "150+ words (Task 1)"
+  },
+  referenceCards: {
+    title: 'Comparison Toolkit — 5 loại so sánh + phần trăm',
+    description: 'Chọn đúng cấu trúc cho từng tình huống so sánh. Đừng lặp lại một kiểu so sánh trong cả bài.',
+    tabLabel: '📚 Comparison Bank',
+    groups: [
+      { label: '⬆️ So sánh hơn', color: '#22c55e', items: ['A was higher than that of B', '..., with X% and Y% respectively', '..., with X% for the former and Y% for the latter', 'A, X times as high as that of B', 'A, compared to only Y% of B'], example: 'The percentage of female teachers stood at 90%, nine times as high as that of male teachers.' },
+      { label: '↔️ So sánh tương phản', color: '#4f8cff', items: ['While / Whereas + clause', 'Meanwhile / By contrast (đầu câu 2)', 'As opposed to', 'standing in stark contrast to', 'the reverse was true for...'], example: '90% of the staff were women, as opposed to a mere 10% who were men.' },
+      { label: '🏆 So sánh nhất', color: '#a855f7', items: ['the highest / lowest among the given categories, with ___', 'held the highest position, with ___', 'ranked first / ranked last, with ___'], example: 'The proportion of male teachers was the lowest among the categories, ranked last with 10%.' },
+      { label: '🟰 So sánh bằng', color: '#14b8a6', items: ['A was as high as that of B, with ___', 'the figure for A was equal to that of B', '(nearly) the same / equal / identical, with ___', 'shared the same values, with ___'], example: 'The figures for males and females were nearly identical, with around 8% each.' },
+      { label: '✖️ So sánh gấp', color: '#f59e0b', items: ['X times as high / much as Y', '[number]-fold higher than', 'double / treble / triple (v)', 'far exceed / greatly surpass', 'outnumber'], example: 'The proportion of girls involved in dancing was ten-fold higher than the figure for boys.' },
+      { label: '🥧 Phần trăm (pie chart)', color: '#ec4899', items: ['account for X% of the total', 'constitute X%', 'make up X%', 'occupy the largest portion, with X%'], example: 'Electronics occupy the largest portion, with 60% of the total sales.' },
+      { label: '➗ Phân số & xấp xỉ', color: '#60a5fa', items: ['three-quarters (75%)', 'a half of N (50%)', 'one-third / a third (33%)', 'a quarter of N (25%)', 'a fifth (20%)', 'a tenth (10%)', 'just under / just over', 'approximately / nearly / almost'], example: 'Almost three-quarters (74.7%) of the budget was spent on education.' }
+    ]
+  },
+  commonMistakes: [
+    { wrong: "two car households / 90% female teacher", right: "two-car households / female teachers", rule: "danh từ đếm được số nhiều sau số đếm; thêm -s" },
+    { wrong: "higher than male teachers", right: "higher than that of male teachers", rule: "so sánh phải dùng 'that of / the figure for' để song song" },
+    { wrong: "as high as boys", right: "as high as that of boys", rule: "so sánh bằng cũng cần 'that of' cho danh từ" },
+    { wrong: "girls outnumbered than boys", right: "girls outnumbered boys", rule: "outnumber là ngoại động từ, không có 'than'" }
+  ],
+  practiceExamples: [
+    {
+      question: "BAR CHART — Percentage of boys and girls (5–14) taking part in cultural activities in Australia, 2003 (drama, dancing, singing, playing musical instruments).",
+      bands: [
+        { band: "5.0", answer: "The bar chart shows boys and girls from 5 to 14 doing drama, dancing, singing and playing musical instruments in Australia in 2003. Overall, girls did more activities than boys. Dancing was the highest for girls and playing music was the highest for boys. In dancing, girls were about 25% and boys were only 2%. In singing, girls were higher than boys too. But in playing musical instruments, boys were higher than girls." },
+        { band: "6.5", answer: "The bar chart compares the proportion of boys and girls aged 5 to 14 participating in four cultural activities — drama, dancing, singing and playing musical instruments — in Australia in 2003. Overall, girls had higher participation rates than boys in most activities, except for playing musical instruments. Additionally, dancing was the most popular activity among females, while playing musical instruments attracted the highest proportion of male participants. Regarding dancing, around 25% of girls took part, standing in stark contrast to only 2% of boys. The reverse was true for musical instruments, where boys outnumbered girls." },
+        { band: "7.0", answer: "The bar chart illustrates the proportion of males and females in the 5–14 age group who participated in drama, dancing, singing and playing musical instruments in Australia in 2003. Overall, it is clear that female participants outnumbered their male counterparts in three out of four activities. Additionally, dancing was the dominant cultural activity among Australian girls, whereas playing musical instruments was the most popular pursuit for boys. Looking at the first two activities, the percentage of girls who danced, at roughly 25%, was over twelve times as high as that of boys, who recorded a mere 2%. A similar, though less marked, pattern emerged in drama. By contrast, boys greatly surpassed girls in playing musical instruments, while singing attracted comparable, modest proportions from both genders." }
+      ]
+    }
+  ],
+  homeworkQuestions: [
+    "PIE CHARTS: percentage of money spent on five household sectors in Japan and Malaysia (2010) — write Introduction (2 cách) + Overview.",
+    "Rewrite using 'times / -fold': express that dancing among girls (25%) was far higher than boys (2%).",
+    "Practice equal comparison: two categories with the same value — write 3 different sentences (as high as / equal to / identical).",
+    "Bar chart comparing three countries (A, B, C) on four subjects — write Body 1 (Country A) and Body 2 (Country B) using contrast connectors."
   ]
 };
