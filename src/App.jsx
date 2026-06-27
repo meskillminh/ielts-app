@@ -10,6 +10,7 @@ import { speakingLesson4, speakingLesson5, speakingLesson6, speakingLesson7, ext
 import { writingLessonParaphrase, writingLessonTimeCharts, writingLessonComparison } from './weekLessons'
 import { writingTask2Lesson, grammarLesson, vocabularyLesson, pronunciationLesson } from './knowledgeLessons'
 import VocabTopics from './components/VocabTopics'
+import QuickReview from './components/QuickReview'
 import { vocabTopics } from './vocabData'
 import './index.css'
 
@@ -36,6 +37,7 @@ const TABS = [
   { id: 'methodology', label: 'How To Study', icon: 'bookopen' },
   { id: 'summary', label: 'Lesson Summary', icon: 'clipboard' },
   { id: 'reference', label: 'Reference Guide', icon: 'book' },
+  { id: 'review', label: 'Quick Review', icon: 'zap' },
   { id: 'practice', label: 'Practice', icon: 'target' },
   { id: 'vocabulary', label: 'Vocabulary', icon: 'bookmarked' },
   { id: 'flashcards', label: 'Flashcards', icon: 'layers' },
@@ -252,6 +254,7 @@ function App() {
         <div className="content-area" id="lesson-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
           {activeTab === 'methodology' && <Methodology />}
           {activeTab === 'vocabulary' && <VocabTopics />}
+          {activeTab === 'review' && <QuickReview lessons={allLessons} />}
           {activeTab === 'summary' && currentLesson && <Summary data={currentLesson} />}
           {activeTab === 'reference' && currentLesson && <ReferenceGuide data={currentLesson} />}
           {activeTab === 'practice' && currentLesson && <PracticeExamples data={currentLesson} />}

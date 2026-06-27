@@ -14,6 +14,7 @@ const PATHS = {
   pen: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></>,
   arrowleft: <><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>,
   arrowright: <><path d="m12 5 7 7-7 7" /><path d="M5 12h14" /></>,
+  zap: <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />,
 };
 
 const Icon = ({ name, size = 18, className = '', strokeWidth = 2 }) => {
