@@ -2,6 +2,19 @@
 // Used by ReferenceGuide (per-lesson, tabbed) and QuickReview (all lessons, stacked).
 // Section availability lives in ./referenceMeta (getReferenceSections).
 
+// Lesson data still carries legacy (dark-theme) accent hexes; normalize them to
+// the paper-theme meaning colours so text stays legible on white surfaces.
+const SPEC_COLORS = {
+  '#4f8cff': '#3D4EAE', '#60a5fa': '#3D4EAE', '#3b82f6': '#3D4EAE', '#93c5fd': '#3D4EAE',
+  '#a855f7': '#6E56C9', '#8b5cf6': '#6E56C9', '#c084fc': '#6E56C9',
+  '#22c55e': '#2E9E6B', '#16a34a': '#2E9E6B', '#34d399': '#2E9E6B', '#86efac': '#2E9E6B',
+  '#14b8a6': '#1F8A7A', '#5eead4': '#1F8A7A',
+  '#f59e0b': '#B67F2A', '#fbbf24': '#B67F2A', '#eab308': '#A16207', '#f97316': '#C05621',
+  '#ef4444': '#C9503C', '#dc2626': '#C9503C', '#fca5a5': '#C9503C',
+  '#ec4899': '#BE4B77',
+};
+const specColor = (c, fallback = '#3D4EAE') => SPEC_COLORS[(c || '').toLowerCase()] || c || fallback;
+
 export const ReferenceSection = ({ id, data }) => {
   switch (id) {
     case 'why':
@@ -218,10 +231,10 @@ export const ReferenceSection = ({ id, data }) => {
           <div className="trend-grid">
             {Object.entries(data.trendReference).map(([dir, content]) => {
               const icons = { increase: '⬆️', decrease: '⬇️', stable: '➡️', fluctuate: '〰️', peak: '▲', bottom: '▼' };
-              const colors = { increase: '#22c55e', decrease: '#ef4444', stable: '#60a5fa', fluctuate: '#f59e0b', peak: '#a855f7', bottom: '#ec4899' };
+              const colors = { increase: '#2E9E6B', decrease: '#C9503C', stable: '#3D4EAE', fluctuate: '#B67F2A', peak: '#6E56C9', bottom: '#BE4B77' };
               return (
-                <div key={dir} className="trend-card" style={{ borderLeft: `4px solid ${colors[dir] || '#4f8cff'}` }}>
-                  <div className="trend-header" style={{ color: colors[dir] || '#7aa7ff' }}>
+                <div key={dir} className="trend-card" style={{ borderLeft: `4px solid ${colors[dir] || '#3D4EAE'}` }}>
+                  <div className="trend-header" style={{ color: colors[dir] || '#3D4EAE' }}>
                     {icons[dir] || '•'} {dir.toUpperCase()}
                   </div>
                   {content.verbs && (
@@ -255,10 +268,10 @@ export const ReferenceSection = ({ id, data }) => {
           <div className="degree-grid">
             {Object.entries(data.degreeReference).map(([level, content]) => {
               const labels = { veryStrong: '🔴 Very Strong', strong: '🟠 Strong', medium: '🟡 Medium', small: '🟢 Small' };
-              const colors = { veryStrong: '#ef4444', strong: '#f97316', medium: '#eab308', small: '#22c55e' };
+              const colors = { veryStrong: '#C9503C', strong: '#C05621', medium: '#A16207', small: '#2E9E6B' };
               return (
-                <div key={level} className="degree-card" style={{ borderTop: `3px solid ${colors[level] || '#4f8cff'}` }}>
-                  <div className="degree-header" style={{ color: colors[level] || '#7aa7ff' }}>{labels[level] || level}</div>
+                <div key={level} className="degree-card" style={{ borderTop: `3px solid ${colors[level] || '#3D4EAE'}` }}>
+                  <div className="degree-header" style={{ color: colors[level] || '#3D4EAE' }}>{labels[level] || level}</div>
                   <div className="degree-row">
                     <div className="degree-col">
                       <div className="degree-label">Adjectives:</div>
@@ -312,10 +325,10 @@ export const ReferenceSection = ({ id, data }) => {
           <p className="ref-description">Never get stuck on time again. Pick the meaning, grab a phrase, drop it into your sentence — every example shows a number + a time phrase.</p>
           <div className="trend-grid">
             {[
-              { key: 'point', label: '📍 Point in time', color: '#4f8cff' },
-              { key: 'start', label: '▶️ Start of period', color: '#a855f7' },
-              { key: 'end', label: '🏁 End of period', color: '#f59e0b' },
-              { key: 'whole', label: '↔️ Whole period', color: '#22c55e' }
+              { key: 'point', label: '📍 Point in time', color: '#3D4EAE' },
+              { key: 'start', label: '▶️ Start of period', color: '#6E56C9' },
+              { key: 'end', label: '🏁 End of period', color: '#B67F2A' },
+              { key: 'whole', label: '↔️ Whole period', color: '#2E9E6B' }
             ].map(cat => data.timeReference[cat.key] && (
               <div key={cat.key} className="trend-card" style={{ borderLeft: `4px solid ${cat.color}` }}>
                 <div className="trend-header" style={{ color: cat.color }}>{cat.label}</div>
@@ -344,8 +357,8 @@ export const ReferenceSection = ({ id, data }) => {
           {data.referenceCards.description && <p className="ref-description">{data.referenceCards.description}</p>}
           <div className="trend-grid">
             {data.referenceCards.groups.map((g, idx) => (
-              <div key={idx} className="trend-card" style={{ borderLeft: `4px solid ${g.color || '#4f8cff'}` }}>
-                <div className="trend-header" style={{ color: g.color || '#7aa7ff' }}>{g.label}</div>
+              <div key={idx} className="trend-card" style={{ borderLeft: `4px solid ${specColor(g.color)}` }}>
+                <div className="trend-header" style={{ color: specColor(g.color) }}>{g.label}</div>
                 <div className="trend-group">
                   <div className="trend-items">
                     {g.items.map((it, i) => (
@@ -368,8 +381,8 @@ export const ReferenceSection = ({ id, data }) => {
           <p className="ref-description">Mỗi chủ đề có nhiều cách diễn đạt. Chọn một cách khác với đề bài để paraphrase mở bài và thân bài.</p>
           <div className="trend-grid">
             {data.paraphraseBank.map((grp, idx) => (
-              <div key={idx} className="trend-card" style={{ borderLeft: '4px solid #a855f7' }}>
-                <div className="trend-header" style={{ color: '#c084fc' }}>{grp.object}</div>
+              <div key={idx} className="trend-card" style={{ borderLeft: '4px solid #6E56C9' }}>
+                <div className="trend-header" style={{ color: '#6E56C9' }}>{grp.object}</div>
                 <div className="trend-group">
                   <div className="trend-items">
                     {grp.items.map((it, i) => (
@@ -435,10 +448,10 @@ export const ReferenceSection = ({ id, data }) => {
           <p className="ref-description">Target: {data.essayStructure.target}</p>
           <div className="essay-structure">
             {[
-              { label: 'PARAGRAPH 1 — Introduction', content: data.essayStructure.introduction, color: '#3b82f6' },
-              { label: 'PARAGRAPH 2 — Overview', content: data.essayStructure.overview, color: '#8b5cf6' },
-              { label: 'PARAGRAPH 3 — Body 1', content: data.essayStructure.body1, color: '#22c55e' },
-              { label: 'PARAGRAPH 4 — Body 2', content: data.essayStructure.body2, color: '#f59e0b' }
+              { label: 'PARAGRAPH 1 — Introduction', content: data.essayStructure.introduction, color: '#3D4EAE' },
+              { label: 'PARAGRAPH 2 — Overview', content: data.essayStructure.overview, color: '#6E56C9' },
+              { label: 'PARAGRAPH 3 — Body 1', content: data.essayStructure.body1, color: '#2E9E6B' },
+              { label: 'PARAGRAPH 4 — Body 2', content: data.essayStructure.body2, color: '#B67F2A' }
             ].map((p, i) => (
               <div key={i} className="essay-para-card" style={{ borderLeft: `4px solid ${p.color}` }}>
                 <div className="essay-para-label" style={{ color: p.color }}>{p.label}</div>

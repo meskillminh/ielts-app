@@ -55,7 +55,8 @@ const QuickReview = ({ lessons, categories = [], heading = 'Quick Review' }) => 
   const collapseAll = () => setCollapsed(Object.fromEntries(filtered.map(x => [x.lesson.id, true])));
   const expandAll = () => setCollapsed({});
 
-  const catColor = (cat) => ({ Speaking: '#4f8cff', Writing: '#22c55e', Foundations: '#a855f7' }[cat] || '#7aa7ff');
+  // Meaning colours per spec: Speaking indigo · Writing amber · Foundations purple
+  const catColor = (cat) => ({ Speaking: '#3D4EAE', Writing: '#B67F2A', Foundations: '#6E56C9' }[cat] || '#3D4EAE');
 
   return (
     <div className="quick-review">

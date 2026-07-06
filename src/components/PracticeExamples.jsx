@@ -1,12 +1,13 @@
 import { useState } from 'react';
 
+// Band badges per spec: 5.0 amber · 6.5 indigo · 7.5+ green (errors red)
 const bandColors = {
-  '4.0': { bg: 'rgba(239, 68, 68, 0.12)', border: '#ef4444', text: '#fca5a5', label: 'Band 4.0' },
-  '5.0': { bg: 'rgba(251, 191, 36, 0.12)', border: '#f59e0b', text: '#fcd34d', label: 'Band 5.0' },
-  '6.5': { bg: 'rgba(34, 197, 94, 0.12)', border: '#22c55e', text: '#86efac', label: 'Band 6.5' },
-  '7.0': { bg: 'rgba(20, 184, 166, 0.12)', border: '#14b8a6', text: '#5eead4', label: 'Band 7.0' },
-  'IT DEPENDS': { bg: 'rgba(59, 130, 246, 0.12)', border: '#3b82f6', text: '#93c5fd', label: '🔄 It Depends' },
-  'NEGATIVE': { bg: 'rgba(239, 68, 68, 0.12)', border: '#ef4444', text: '#fca5a5', label: '❌ Negative Answer' },
+  '4.0': { bg: 'var(--red-tint)', border: 'var(--red)', text: 'var(--red)', label: 'Band 4.0' },
+  '5.0': { bg: 'var(--amber-tint)', border: 'var(--amber)', text: 'var(--amber)', label: 'Band 5.0' },
+  '6.5': { bg: 'var(--indigo-tint)', border: 'var(--indigo)', text: 'var(--indigo)', label: 'Band 6.5' },
+  '7.0': { bg: 'var(--green-tint)', border: 'var(--green)', text: 'var(--green)', label: 'Band 7.0' },
+  'IT DEPENDS': { bg: 'var(--purple-tint)', border: 'var(--purple)', text: 'var(--purple)', label: '🔄 It Depends' },
+  'NEGATIVE': { bg: 'var(--red-tint)', border: 'var(--red)', text: 'var(--red)', label: '❌ Negative Answer' },
 };
 
 const PracticeExamples = ({ data }) => {
@@ -84,7 +85,7 @@ const PracticeExamples = ({ data }) => {
                     </div>
                     <div className={`practice-answer-text ${isRevealed ? 'revealed' : ''}`}>
                       {isRevealed ? (
-                        <p style={{ color: colors.text, lineHeight: '1.8' }}>{b.answer}</p>
+                        <p style={{ color: 'var(--text-primary)', lineHeight: '1.8' }}>{b.answer}</p>
                       ) : (
                         <p className="blurred-text">Click "reveal" to see the answer...</p>
                       )}

@@ -11,7 +11,7 @@ const Methodology = () => {
 
         <div className="structure-item" style={{marginBottom: '1.5rem'}}>
           <div className="structure-name">1. The A.R.E. Expansion Method</div>
-          <div className="structure-formula" style={{background: 'rgba(59, 130, 246, 0.1)', color: 'var(--accent-primary)'}}>
+          <div className="structure-formula" style={{background: 'var(--indigo-tint)', color: 'var(--indigo)'}}>
             Answer + Reason + Example
           </div>
           <p style={{color: 'var(--text-secondary)'}}>
