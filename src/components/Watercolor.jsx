@@ -41,6 +41,22 @@ const ART = {
       <path {...ink} d="M60 27v53M12 22c16-6 33-4 48 5 15-9 32-11 48-5v52c-16-5-33-3-48 6-15-9-32-11-48-6zM21 34c10-2 20-1 30 3M21 45c10-2 20-1 30 3M21 56c10-2 20-1 30 3M99 34c-10-2-20-1-30 3M99 45c-10-2-20-1-30 3M99 56c-10-2-20-1-30 3" />
     </>
   ),
+  house: (
+    <>
+      {wash('M8 78c30-8 74-8 104 0v12H8z', '#6FA876', 0.75)}
+      {wash('M28 46h64v36H28z', '#F2B63C', 0.7)}
+      {wash('M18 48 60 14l42 34-6 5H24z', '#C8473A', 0.8)}
+      <path d="M52 58h16v24H52zM34 54h11v11H34zM75 54h11v11H75z" fill="#FFFDF6" opacity=".9" />
+      <path {...ink} d="M28 50v32h64V50M18 48 60 14l42 34M52 82V58h16v24M34 54h11v11H34zM75 54h11v11H75z" />
+    </>
+  ),
+  globe: (
+    <>
+      {wash('M60 12a38 38 0 1 0 .1 0z', '#4FA9D6', 0.75)}
+      {wash('M38 26c10-6 20-4 22 4s-10 8-12 16 4 12-2 16-16-6-18-14 2-16 10-22zM74 44c8-4 18-2 20 6s-6 22-14 24-8-8-10-14-2-13 4-16z', '#6FA876', 0.85)}
+      <path {...ink} d="M60 12a38 38 0 1 0 .1 0zM60 12c-24 22-24 54 0 76M60 12c24 22 24 54 0 76M23 42h74M25 62h70" />
+    </>
+  ),
   film: (
     <>
       {wash('M16 40h88v46H16z', '#59606E', 0.85)}
@@ -133,10 +149,10 @@ export const WatercolorFilter = () => (
   </svg>
 )
 
-export default function Watercolor({ title, className = '' }) {
+export default function Watercolor({ title, name, className = '' }) {
   return (
     <svg className={`watercolor ${className}`} viewBox="0 0 120 100" aria-hidden="true" focusable="false">
-      <g filter="url(#watercolor)">{ART[pick(title)]}</g>
+      <g filter="url(#watercolor)">{ART[name || pick(title)]}</g>
     </svg>
   )
 }

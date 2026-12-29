@@ -1,10 +1,11 @@
+import { useMemo } from 'react'
 import Icon from './Icon'
+import PageThumb from './PageThumb'
+import RunningHead from './RunningHead'
+import Watercolor from './Watercolor'
+import { lessonEntry } from './lessonMarkdown'
 
-const SKILL_META = {
-  Speaking: { color: 'speaking', icon: 'mic' },
-  Writing: { color: 'writing', icon: 'pen' },
-  Foundations: { color: 'foundations', icon: 'book' },
-}
+const GROUPS = [['Speaking', 'Speaking'], ['Writing', 'Writing'], ['Foundations', 'Grammar & Vocabulary']]
 
 function greeting() {
   const h = new Date().getHours()
@@ -13,154 +14,96 @@ function greeting() {
   return 'Good evening'
 }
 
-const Dashboard = ({
-  lessons,
-  completed,
-  streakDays,
-  totalVocab,
-  totalStructures,
-  resumeLesson,
-  onResume,
-  onOpenVocab,
-  onOpenFlashcards,
-  onOpenMethodology,
-}) => {
-  const completedCount = lessons.filter(l => completed[l.id]).length
-  const progressPct = lessons.length ? Math.round((completedCount / lessons.length) * 100) : 0
+const fmtDay = (ts) => {
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 86400000)
+  if (days <= 0) return 'today'
+  if (days === 1) return 'yesterday'
+  return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+}
 
-  const categories = ['Speaking', 'Writing', 'Foundations']
-  const skillRows = categories
-    .map(cat => {
-      const catLessons = lessons.filter(l => l.category === cat)
-      if (!catLessons.length) return null
-      const done = catLessons.filter(l => completed[l.id]).length
-      return { cat, done, total: catLessons.length, pct: Math.round((done / catLessons.length) * 100) }
-    })
-    .filter(Boolean)
-
-  // Recent completions (timestamped entries only), newest first
+export default function Dashboard({ lessons, completed, streakDays, totalVocab, totalStructures, resumeLesson, onOpenLesson, onGoTo }) {
+  const groups = useMemo(() => GROUPS.map(([category, name]) => ({
+    name, items: lessons.filter(l => l.category === category).map(l => ({ lesson: l, entry: lessonEntry(l) })),
+  })), [lessons])
+  const isDone = (l) => !!completed[l.id]
+  const doneCount = lessons.filter(isDone).length
   const recent = lessons
     .filter(l => typeof completed[l.id] === 'number')
     .sort((a, b) => completed[b.id] - completed[a.id])
     .slice(0, 5)
 
-  const fmtDay = ts => {
-    const d = new Date(ts)
-    const today = new Date()
-    const diff = Math.floor((today.setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000)
-    if (diff <= 0) return 'today'
-    if (diff === 1) return 'yesterday'
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
-  }
+  const tools = [
+    { id: 'daily', over: 'Every day', title: 'Daily Speaking', art: 'mic', excerpt: 'Read it, hide it, then say it in your own words.' },
+    { id: 'vocab', over: 'Topic words', title: 'Vocabulary Bank', art: 'book', excerpt: 'Essential words for common IELTS topics, with meanings and examples.' },
+    { id: 'flashcards', over: 'Practise', title: 'Flashcards', art: 'card', excerpt: 'Flip through the words and structures of a lesson.' },
+    { id: 'methodology', over: 'How to study', title: 'From Band 5 to 6.5+', art: 'clock', excerpt: 'Expand your answers, learn in chunks, and review often.' },
+  ]
 
   return (
-    <div className="dashboard">
-      <div className="dash-greeting-row">
-        <div className="dash-greeting">
-          <h1>{greeting()}, learner</h1>
-          <p>Here's where your IELTS preparation stands.</p>
-        </div>
-        <span className="streak-badge">
-          <Icon name="zap" size={14} /> {streakDays}-day streak
-        </span>
-      </div>
-
-      {resumeLesson && (
-        <section className="continue-hero" aria-label="Continue where you left off">
-          <div className="continue-hero-info">
-            <div className="continue-overline">Continue where you left off</div>
-            <div className="continue-title">{resumeLesson.title}</div>
-            <div className="continue-meta">
-              {resumeLesson.category} · {completedCount} of {lessons.length} lessons complete
-            </div>
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: `${progressPct}%` }} />
-            </div>
-          </div>
-          <button type="button" className="resume-btn" onClick={() => onResume(resumeLesson.id)}>
-            Resume <Icon name="arrowright" size={16} />
-          </button>
-        </section>
-      )}
-
-      <div className="stat-tiles">
-        <div className="stat-tile">
-          <div className="stat-tile-value indigo">
-            {completedCount}<span className="suffix">/ {lessons.length}</span>
-          </div>
-          <div className="stat-tile-label">Lessons done</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-tile-value green">{totalVocab}</div>
-          <div className="stat-tile-label">Vocabulary words</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-tile-value purple">{totalStructures}</div>
-          <div className="stat-tile-label">Sentence structures</div>
-        </div>
-        <div className="stat-tile">
-          <div className="stat-tile-value amber">
-            {progressPct}<span className="suffix">%</span>
-          </div>
-          <div className="stat-tile-label">Course progress</div>
-        </div>
-      </div>
-
-      <div className="dash-panels">
-        <section className="dash-panel" aria-label="Skill progress">
-          <h2 className="dash-panel-title">Skill progress</h2>
-          {skillRows.map(({ cat, done, total, pct }) => (
-            <div className="skill-row" key={cat}>
-              <div className="skill-row-head">
-                <span className="skill-name">
-                  <Icon name={SKILL_META[cat].icon} size={14} /> {cat}
-                </span>
-                <span className="skill-pct">{done} / {total} · {pct}%</span>
-              </div>
-              <div className="progress-track">
-                <div className={`progress-fill ${SKILL_META[cat].color}`} style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-          ))}
-        </section>
-
-        <section className="dash-panel green" aria-label="Recent activity">
-          <h2 className="dash-panel-title">Recently completed</h2>
-          <div className="activity-feed">
-            {recent.length ? (
-              recent.map(l => (
-                <div className="activity-item" key={l.id}>
-                  <span className={`activity-dot ${l.category === 'Writing' ? 'amber' : l.category === 'Foundations' ? 'purple' : ''}`} />
-                  <span>
-                    Completed <strong>{l.title}</strong> · {fmtDay(completed[l.id])}
-                  </span>
-                </div>
-              ))
-            ) : (
-              <div className="activity-empty">
-                No lessons completed yet — open a lesson and mark it complete to see your activity here.
-              </div>
+    <div className="daily content-area">
+      <div className="book-overview">
+        <div className="book-grid">
+          <header className="book-page book-cover">
+            <Watercolor name="bubbles" />
+            <p className="book-badge">{greeting()}!</p>
+            <h1>Band 6.5 <span>Prep</span></h1>
+            <p>Your IELTS speaking and writing study guide</p>
+            {resumeLesson && (
+              <button type="button" className="book-cta" onClick={() => onOpenLesson(resumeLesson.id)}>
+                <span>Resume {resumeLesson.title}</span> <Icon name="arrowright" size={17} />
+              </button>
             )}
+          </header>
+
+          <section className="book-page book-sheet wide" aria-label="Your progress">
+            <RunningHead label="Your Progress" />
+            <dl className="book-stats">
+              <div><dt>Lessons done</dt><dd>{doneCount}<small> / {lessons.length}</small></dd></div>
+              <div><dt>Day streak</dt><dd>{streakDays}</dd></div>
+              <div><dt>Lesson words</dt><dd>{totalVocab}</dd></div>
+              <div><dt>Structures</dt><dd>{totalStructures}</dd></div>
+            </dl>
+          </section>
+
+          <section className="book-page book-sheet" aria-label="Progress by skill">
+            <h2>By skill</h2>
+            {groups.map(({ name, items }) => {
+              const done = items.filter(x => isDone(x.lesson)).length
+              return (
+                <div className="book-skill" key={name}>
+                  <p>{name} <strong>{done} / {items.length}</strong></p>
+                  <div className="progress-track"><div className="progress-fill" style={{ width: `${(done / items.length) * 100}%` }} /></div>
+                </div>
+              )
+            })}
+          </section>
+
+          <section className="book-page book-sheet" aria-label="Recently completed">
+            <h2>Recently done</h2>
+            {recent.length
+              ? <ul>{recent.map(l => <li key={l.id}><strong>{l.title}</strong> {fmtDay(completed[l.id])}</li>)}</ul>
+              : <p>No lessons completed yet. Open a lesson and mark it complete to see it here.</p>}
+          </section>
+        </div>
+
+        <section>
+          <h2>Practise</h2>
+          <div className="book-grid">
+            {tools.map(t => <PageThumb key={t.id} entry={{ ...t, book: 'Practice' }} onClick={() => onGoTo(t.id)} />)}
           </div>
         </section>
-      </div>
 
-      <div className="dash-quick-links">
-        <button type="button" className="quick-link-card" onClick={onOpenVocab}>
-          <span className="quick-link-icon green"><Icon name="bookmarked" size={17} /></span>
-          <span>Vocabulary Bank<span className="quick-link-sub">Topic-grouped word store</span></span>
-        </button>
-        <button type="button" className="quick-link-card" onClick={onOpenFlashcards}>
-          <span className="quick-link-icon indigo"><Icon name="layers" size={17} /></span>
-          <span>Flashcards<span className="quick-link-sub">Review words &amp; structures</span></span>
-        </button>
-        <button type="button" className="quick-link-card" onClick={onOpenMethodology}>
-          <span className="quick-link-icon purple"><Icon name="bookopen" size={17} /></span>
-          <span>How to study<span className="quick-link-sub">Band 5 → 6.5+ strategy</span></span>
-        </button>
+        {groups.map(({ name, items }) => (
+          <section key={name}>
+            <h2>{name} lessons</h2>
+            <div className="book-grid">
+              {items.map(({ lesson, entry }, i) => (
+                <PageThumb key={lesson.id} entry={entry} folio={i + 1} done={isDone(lesson)} onClick={() => onOpenLesson(lesson.id)} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   )
 }
-
-export default Dashboard

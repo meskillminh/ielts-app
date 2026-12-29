@@ -1,26 +1,12 @@
 // Content for the Daily Speaking page.
 // Add a day: create lessons/YYYY-MM-DD.md with a "# Title" first line and "### " sections (see README.md here).
 import workbookRaw from './workbook.md?raw'
+import { plain, toBlocks } from '../components/bookUtils'
 
 const lessonFiles = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default', eager: true })
 
 const META = { focus: 'Focus', goal: 'Goal', time: 'Suggested practice time' }
 const META_LINE = /^\*\*(Date|Focus|Goal|Suggested practice time):\*\*|^\*\*Daily lesson wrap-up/
-
-const plain = (s) => s.replace(/[*_`]/g, '').trim()
-
-// Splits markdown into [{ level, heading, body }] at every ### / #### heading.
-function toBlocks(md) {
-  const blocks = [{ level: 0, heading: '', body: '' }]
-  for (const line of md.split('\n')) {
-    const m = line.match(/^(#{3,5}) (.+)/)
-    if (m) blocks.push({ level: m[1].length, heading: plain(m[2]), body: '' })
-    else blocks[blocks.length - 1].body += line + '\n'
-  }
-  return blocks
-    .map((b, i) => ({ ...b, id: `s${i}`, body: b.body.trim() }))
-    .filter(b => b.heading || b.body)
-}
 
 export const dailyLessons = Object.entries(lessonFiles)
   .map(([path, raw]) => {

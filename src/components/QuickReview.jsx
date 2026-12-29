@@ -1,144 +1,90 @@
-import { useState, useMemo } from 'react';
-import { getReferenceSections } from './referenceMeta';
-import { ReferenceSection } from './referenceSections';
+import { useMemo, useState } from 'react'
+import BookEntry from './BookEntry'
+import RunningHead from './RunningHead'
+import Watercolor from './Watercolor'
+import { getReferenceSections } from './referenceMeta'
+import { lessonEntry } from './lessonMarkdown'
 
-// One scrollable page that merges reference-guide content for a set of lessons,
-// with quick search and a section-type filter. Used as separate Speaking / Writing tabs.
-// Props:
-//   lessons     - full lesson list
-//   categories  - which lesson categories this tab covers (e.g. ['Speaking'])
-//   heading     - page title
-const QuickReview = ({ lessons, categories = [], heading = 'Quick Review' }) => {
-  const [query, setQuery] = useState('');
-  const [subCategory, setSubCategory] = useState('All');
-  const [sectionType, setSectionType] = useState('all');
-  const [collapsed, setCollapsed] = useState({});
+function Chips({ label, options, value, onChange }) {
+  return (
+    <div className="book-chips" role="group" aria-label={label}>
+      {options.map(o => (
+        <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)}>{o.label}</button>
+      ))}
+    </div>
+  )
+}
 
-  // Lessons in scope (matching categories) that actually have reference content
-  const reviewable = useMemo(
-    () => lessons
-      .filter(l => categories.length === 0 || categories.includes(l.category))
-      .map(l => ({ lesson: l, sections: getReferenceSections(l) }))
-      .filter(x => x.sections.length > 0),
-    [lessons, categories]
-  );
+// Every lesson's templates, tables and phrase banks, with search and filters.
+// categories: which lesson categories this screen covers
+export default function QuickReview({ lessons, categories, title, art }) {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
+  const [type, setType] = useState('all')
+  const [closed, setClosed] = useState({})
 
-  // Sub-category chips only matter if this tab spans more than one category
-  const subCategories = useMemo(() => {
-    const present = Array.from(new Set(reviewable.map(x => x.lesson.category)));
-    return present.length > 1 ? ['All', ...present] : [];
-  }, [reviewable]);
+  const reviewable = useMemo(() => lessons
+    .filter(l => categories.includes(l.category))
+    .map(l => ({ lesson: l, sections: getReferenceSections(l) }))
+    .filter(x => x.sections.length > 0), [lessons, categories])
 
-  // Union of section types across in-scope lessons (for the section-type filter)
-  const sectionTypes = useMemo(() => {
-    const seen = new Map();
-    reviewable.forEach(x => x.sections.forEach(s => { if (!seen.has(s.id)) seen.set(s.id, s); }));
-    return [{ id: 'all', label: 'All sections', icon: '✦' }, ...Array.from(seen.values())];
-  }, [reviewable]);
+  const types = useMemo(() => {
+    const seen = new Map(reviewable.flatMap(x => x.sections).map(s => [s.id, s.id === 'cards' ? 'Phrase banks' : s.label]))
+    return [{ id: 'all', label: 'All sections' }, ...[...seen].map(([id, label]) => ({ id, label }))]
+  }, [reviewable])
 
-  const q = query.trim().toLowerCase();
-
-  const filtered = reviewable
-    .filter(x => subCategories.length === 0 || subCategory === 'All' || x.lesson.category === subCategory)
-    .map(x => {
-      const secs = sectionType === 'all' ? x.sections : x.sections.filter(s => s.id === sectionType);
-      return { ...x, secs };
-    })
-    .filter(x => x.secs.length > 0)
-    .filter(x => {
-      if (!q) return true;
-      const hay = (x.lesson.title + ' ' + x.lesson.category + ' ' + x.secs.map(s => s.label).join(' ')).toLowerCase();
-      return hay.includes(q);
-    });
-
-  const toggle = (id) => setCollapsed(c => ({ ...c, [id]: !c[id] }));
-  const collapseAll = () => setCollapsed(Object.fromEntries(filtered.map(x => [x.lesson.id, true])));
-  const expandAll = () => setCollapsed({});
-
-  // Meaning colours per spec: Speaking indigo · Writing amber · Foundations purple
-  const catColor = (cat) => ({ Speaking: '#3D4EAE', Writing: '#B67F2A', Foundations: '#6E56C9' }[cat] || '#3D4EAE');
+  const q = query.trim().toLowerCase()
+  const shown = useMemo(() => reviewable
+    .filter(x => category === 'all' || x.lesson.category === category)
+    .map(x => ({ ...x, sections: type === 'all' ? x.sections : x.sections.filter(s => s.id === type) }))
+    .filter(x => x.sections.length > 0)
+    .map(x => ({ ...x, entry: lessonEntry(x.lesson, x.sections.map(s => s.id)) }))
+    .filter(x => !q || [x.lesson.title, x.lesson.category, ...x.sections.map(s => s.label), ...x.entry.blocks.flatMap(b => [b.heading, b.body])]
+      .join(' ').toLowerCase().includes(q)), [reviewable, category, type, q])
 
   return (
-    <div className="quick-review">
-      <div className="reference-intro">
-        <div className="reference-intro-icon">⚡</div>
-        <div>
-          <h3>{heading}</h3>
-          <p>Every lesson's templates, banks and toolboxes on one page. Search or filter, then scan.</p>
-        </div>
-      </div>
-
-      {/* Toolbar */}
-      <div className="qr-toolbar">
-        <input
-          className="qr-search"
-          type="text"
-          placeholder="🔎 Search lessons or sections…"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-        />
-        {subCategories.length > 0 && (
-          <div className="qr-chip-row">
-            {subCategories.map(c => (
-              <button key={c} className={`qr-chip ${subCategory === c ? 'active' : ''}`} onClick={() => setSubCategory(c)}>{c}</button>
+    <div className="daily lesson-book content-area">
+      <div className="book-entry">
+        <div className="book-page">
+          <RunningHead label={`${title} Review`} />
+          <header className="book-title">
+            <Watercolor name={art} />
+            <h1><span>{title}</span>Quick review</h1>
+            <p className="book-byline">Every lesson’s templates, tables and phrase banks in one place.</p>
+          </header>
+          <input className="book-search" type="search" aria-label="Search the review" placeholder="Search lessons, sections or phrases"
+            value={query} onChange={e => setQuery(e.target.value)} />
+          {categories.length > 1 && (
+            <Chips label="Lesson group" value={category} onChange={setCategory}
+              options={[{ id: 'all', label: 'All lessons' }, ...categories.map(c => ({ id: c, label: c === 'Foundations' ? 'Grammar & Vocabulary' : c }))]} />
+          )}
+          <Chips label="Section type" value={type} onChange={setType} options={types} />
+          <nav className="book-contents" aria-label="Lessons in this review">
+            {shown.map(x => (
+              <button key={x.lesson.id} type="button" onClick={() => document.getElementById(`qr-${x.lesson.id}`)?.scrollIntoView()}>{x.lesson.title}</button>
             ))}
-          </div>
-        )}
-        <div className="qr-chip-row">
-          {sectionTypes.map(s => (
-            <button key={s.id} className={`qr-chip ${sectionType === s.id ? 'active' : ''}`} onClick={() => setSectionType(s.id)}>
-              {s.icon} {s.label}
-            </button>
-          ))}
+          </nav>
+          {shown.length === 0 && <p className="book-empty">Nothing matches. Try another word or clear the filters.</p>}
+          {shown.length > 0 && (
+            <div className="book-actions">
+              <button type="button" className="daily-listen" onClick={() => setClosed({})}>Open all</button>
+              <button type="button" className="daily-listen" onClick={() => setClosed(Object.fromEntries(shown.map(x => [x.lesson.id, true])))}>Close all</button>
+            </div>
+          )}
         </div>
-        <div className="qr-actions">
-          <button className="qr-mini" onClick={expandAll}>Expand all</button>
-          <button className="qr-mini" onClick={collapseAll}>Collapse all</button>
-        </div>
-      </div>
 
-      {/* Table of contents */}
-      {filtered.length > 0 && (
-        <div className="qr-toc">
-          {filtered.map(x => (
-            <a key={x.lesson.id} href={`#qr-${x.lesson.id}`} className="qr-toc-link" style={{ borderColor: catColor(x.lesson.category) }}>
-              {x.lesson.title}
-            </a>
-          ))}
-        </div>
-      )}
-
-      {filtered.length === 0 && (
-        <div style={{ textAlign: 'center', color: 'var(--text-secondary)', marginTop: '2rem' }}>
-          No matching reference content. Try clearing the search or filters.
-        </div>
-      )}
-
-      {/* Lesson blocks */}
-      {filtered.map(({ lesson, secs }) => {
-        const isCollapsed = !!collapsed[lesson.id];
-        return (
-          <section key={lesson.id} id={`qr-${lesson.id}`} className="qr-lesson">
-            <header className="qr-lesson-head" onClick={() => toggle(lesson.id)} style={{ borderLeft: `5px solid ${catColor(lesson.category)}` }}>
-              <span className="qr-cat-badge" style={{ background: catColor(lesson.category) }}>{lesson.category}</span>
-              <h2 className="qr-lesson-title">{lesson.title}</h2>
-              <span className="qr-count">{secs.length} {secs.length === 1 ? 'section' : 'sections'}</span>
-              <span className="qr-toggle">{isCollapsed ? '▶' : '▼'}</span>
-            </header>
-            {!isCollapsed && (
-              <div className="qr-lesson-body">
-                {secs.map(s => (
-                  <div key={s.id} className="qr-section-block">
-                    <ReferenceSection id={s.id} data={lesson} />
-                  </div>
-                ))}
-              </div>
-            )}
+        {shown.map(({ lesson, entry }) => (
+          <section key={lesson.id} id={`qr-${lesson.id}`} className="book-part">
+            <h2>
+              <button type="button" aria-expanded={!closed[lesson.id]} onClick={() => setClosed(c => ({ ...c, [lesson.id]: !c[lesson.id] }))}>
+                <span><small>{entry.over}</small> {entry.title}</span>
+                <em>{closed[lesson.id] ? 'Open' : 'Close'}</em>
+              </button>
+            </h2>
+            {!closed[lesson.id] && <BookEntry entry={entry} opener={false} />}
           </section>
-        );
-      })}
+        ))}
+      </div>
     </div>
-  );
-};
-
-export default QuickReview;
+  )
+}
