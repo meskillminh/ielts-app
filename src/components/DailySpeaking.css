@@ -183,3 +183,14 @@ button.book-thumb { width: 100%; border: 0; text-align: left; color: inherit; cu
   .lesson-book table:has(th:nth-child(3)) td:last-child { font-style: italic; }
 }
 .book-thumb.short .book-excerpt { columns: 1; font-size: 0.82rem; line-height: 1.5; text-align: center; }
+
+/* Exercise answers stay closed until asked for */
+.book-answers summary {
+  display: inline-block;
+  padding: 8px 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

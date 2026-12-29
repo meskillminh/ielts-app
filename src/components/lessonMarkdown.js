@@ -5,7 +5,7 @@ import { getReferenceSections } from './referenceMeta.js'
 const ART = {
   speak_1: 'bubbles', speak_2: 'mic', speak_3: 'house', speak_4: 'heart', speak_5: 'mountain', s6: 'book', s7: 'clock',
   write_1: 'chart', write_2: 'mountain', write_3: 'pencil', write_4: 'chart', write_6: 'clock', write_cmp: 'card',
-  write_7: 'laptop', write_5: 'pencil', speak_pron: 'mic', grammar_1: 'pencil', vocab_collo: 'book',
+  s8: 'laptop', write_7: 'laptop', write_8: 'chart', read_1: 'globe', read_2: 'bubbles', read_3: 'pencil', write_5: 'pencil', speak_pron: 'mic', grammar_1: 'pencil', vocab_collo: 'book',
 }
 
 // Lesson text is plain text, so anything markdown would read as formatting is escaped
@@ -21,6 +21,7 @@ const row = (cells) => `| ${cells.join(' | ')} |`
 const table = (head, rows) => [row(head), row(head.map(() => '---')), ...rows.map(row)].join('\n')
 const choices = (list) => list.map(cell).join(' / ')
 const list = (items) => items.map(i => `- ${lines(i)}`).join('\n')
+const numbered = (items) => items.map((q, i) => `${i + 1}. ${cell(q)}`).join('\n')
 const quote = (s) => `*“${cell(s)}”*`
 
 const templates = (t) => {
@@ -107,7 +108,14 @@ const SECTIONS = {
   },
   mistakes: l => ['### Common mistakes', table(['Wrong', 'Right', 'Rule'], l.commonMistakes.map(m => [cell(m.wrong), cell(m.right), cell(m.rule)]))],
   approx: l => ['### Words for approximate numbers', table(['Meaning', 'Words'], l.approximationWords.map(c => [cell(c.category), choices(c.words)]))],
+  guides: l => l.guides.flatMap(g => [`### ${bare(g.title)}`, ...g.parts.flatMap(guidePart)]),
 }
+// One part of a guide: any of a heading, text, steps, list, table, example and note
+const guidePart = (p) => [
+  p.h && `#### ${bare(p.h)}`, p.text && paras(p.text), p.steps && numbered(p.steps), p.list && list(p.list),
+  p.table && table(p.table.head, p.table.rows.map(r => r.map(c => (Array.isArray(c) ? choices(c) : cell(c))))),
+  p.example && quote(p.example), p.note && quoteNote(p.note),
+].filter(Boolean)
 const quoteNote = (s) => `**Note:** ${cell(s)}`
 
 const bandName = (b) => (b === 'IT DEPENDS' ? 'It depends answer' : b === 'NEGATIVE' ? 'Negative answer' : `Band ${b}`)
@@ -117,7 +125,7 @@ function wholeLesson(l) {
   const out = []
   if (l.summary?.length) out.push('### Key takeaways', list(l.summary))
   if (l.structures?.length) {
-    out.push('### Grammar structures')
+    out.push(l.category === 'Reading' ? '### Key patterns' : '### Grammar structures')
     if (l.category === 'Writing') out.push('**Sentence slots:** Subject · Trend (verb or noun) · Degree · Number · Time')
     out.push(...l.structures.flatMap(s => [`#### ${bare(s.name)}`, `**${cell(s.formula)}**`, quote(s.example)]))
   }
@@ -127,13 +135,15 @@ function wholeLesson(l) {
       [`[${cell(v.word)}](#say)`, v.pronunciation && cell(v.pronunciation), v.type && `(${cell(v.type)})`].filter(Boolean).join(' '),
       cell(v.definition), cell(v.example)])))
   }
+  out.push(...(l.exercises || []).flatMap(x => [`### ${bare(x.title)}`, paras(x.instructions), ...(x.passage ? ['#### Text', paras(x.passage)] : []),
+    '#### Questions', numbered(x.questions), '#### Answers', numbered(x.answers)]))
   ;(l.practiceExamples || []).forEach((ex, i) => {
     // A whole writing task is too long for a heading
     if (ex.question.length > 90) out.push(`### Practice task ${i + 1}`, paras(ex.question))
     else out.push(`### ${bare(ex.question)}`)
     out.push(...[...ex.bands].sort((a, b) => bandOrder(a) - bandOrder(b)).flatMap(b => [`#### ${bandName(b.band)}`, paras(b.answer)]))
   })
-  if (l.homeworkQuestions?.length) out.push('### Homework questions', l.homeworkQuestions.map((q, i) => `${i + 1}. ${cell(q)}`).join('\n'))
+  if (l.homeworkQuestions?.length) out.push('### Homework questions', numbered(l.homeworkQuestions))
   return out
 }
 

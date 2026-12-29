@@ -111,7 +111,8 @@ export default function BookEntry({ entry, back, action, opener = true }) {
     return (
       <section key={b.id} id={`${entry.id}-${b.id}`} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
         {b.heading && <Heading>{b.heading}</Heading>}
-        {isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
+        {b.heading === 'Answers' ? <details className="book-answers"><summary>Check your answers</summary>{md(b.body)}</details>
+          : isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
       </section>
     )
   }

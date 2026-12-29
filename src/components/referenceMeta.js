@@ -17,5 +17,6 @@ export const getReferenceSections = (data) => {
   if (data.essayStructure) sections.push({ id: 'essay', label: 'Essay Structure', icon: '📝' });
   if (data.commonMistakes) sections.push({ id: 'mistakes', label: 'Common Mistakes', icon: '⚠️' });
   if (data.approximationWords) sections.push({ id: 'approx', label: 'Approximation', icon: '≈' });
+  if (data.guides) sections.push({ id: 'guides', label: 'Methods & Phrases', icon: '🧭' });
   return sections;
 };
