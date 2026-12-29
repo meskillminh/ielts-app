@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import Summary from './components/Summary'
 import Flashcard from './components/Flashcard'
 import Methodology from './components/Methodology'
@@ -14,6 +14,12 @@ import VocabTopics from './components/VocabTopics'
 import QuickReview from './components/QuickReview'
 import { vocabTopics } from './vocabData'
 import './index.css'
+import './components/DailySpeaking.css'
+
+const DailySpeaking = lazy(() => import('./components/DailySpeaking'))
+
+// #daily and #daily/<lesson> are linkable addresses; every other screen has no hash
+const dailyHash = () => window.location.hash.match(/^#daily(?:\/(.+))?$/)
 
 const allLessons = originalAllLessons.map(l => {
   if (l.title.includes('Lesson 4 - Prefer')) return { ...l, ...speakingLesson4, id: l.id };
@@ -57,8 +63,9 @@ function computeStreak(days) {
 }
 
 function App() {
-  // screen: 'dashboard' | 'lesson' | 'vocab' | 'flashcards' | 'methodology' | 'review_speaking' | 'review_writing'
-  const [screen, setScreen] = useState('dashboard')
+  // screen: 'dashboard' | 'daily' | 'lesson' | 'vocab' | 'flashcards' | 'methodology' | 'review_speaking' | 'review_writing'
+  const [screen, setScreen] = useState(() => (dailyHash() ? 'daily' : 'dashboard'))
+  const [dailyEntry, setDailyEntry] = useState(() => dailyHash()?.[1])
   const [lessonTab, setLessonTab] = useState('summary')
   const [selectedLessonId, setSelectedLessonId] = useState(() => {
     const saved = localStorage.getItem('ielts.lastLesson')
@@ -88,6 +95,20 @@ function App() {
     try { localStorage.setItem('ielts.lastLesson', selectedLessonId) } catch { /* storage unavailable */ }
   }, [selectedLessonId])
 
+  useEffect(() => {
+    const onHash = () => {
+      const m = dailyHash()
+      setDailyEntry(m?.[1])
+      setScreen(s => (m ? 'daily' : s === 'daily' ? 'dashboard' : s))
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const leaveDaily = () => {
+    if (dailyHash()) window.history.pushState(null, '', window.location.pathname + window.location.search)
+  }
+
   const currentLesson = allLessons.find(l => l.id === selectedLessonId)
 
   const speakingLessons = allLessons.filter(l => l.category === 'Speaking')
@@ -104,6 +125,7 @@ function App() {
   const streakDays = computeStreak(studyDays)
 
   const openLesson = (id, tab) => {
+    leaveDaily()
     setSelectedLessonId(id)
     setScreen('lesson')
     if (tab) setLessonTab(tab)
@@ -111,6 +133,8 @@ function App() {
   }
 
   const goTo = (target) => {
+    if (target === 'daily') window.location.hash = 'daily'
+    else leaveDaily()
     setScreen(target)
     setIsSidebarOpen(false)
   }
@@ -186,6 +210,13 @@ function App() {
           onClick={() => goTo('dashboard')}
         >
           <Icon name="target" size={16} /> Dashboard
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${screen === 'daily' ? 'active' : ''}`}
+          onClick={() => goTo('daily')}
+        >
+          <Icon name="mic" size={16} /> Daily Speaking
         </button>
         <button
           type="button"
@@ -282,6 +313,12 @@ function App() {
             onOpenFlashcards={() => goTo('flashcards')}
             onOpenMethodology={() => goTo('methodology')}
           />
+        )}
+
+        {screen === 'daily' && (
+          <Suspense fallback={<p>Loading…</p>}>
+            <DailySpeaking entryId={dailyEntry} />
+          </Suspense>
         )}
 
         {screen === 'methodology' && (
