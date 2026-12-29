@@ -3,6 +3,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Icon from './Icon'
 import Watercolor from './Watercolor'
+import PracticeMap from './PracticeMap'
 import RunningHead from './RunningHead'
 import { fmtDate, headline, say, speechText, toPages } from './bookUtils'
 
@@ -12,7 +13,17 @@ const CORRECTIONS = /less natural|original|^wrong/i
 
 const textOf = (node) => (node.value ?? (node.children || []).map(textOf).join(''))
 
-function ListenButton({ text }) {
+// A dialogue line starts with the speaker's name, which is not read aloud; each speaker gets a different pitch
+function turns(script) {
+  const speakers = []
+  return script.split('\n').filter(Boolean).map(line => {
+    const [, name, words] = line.match(/^(\w+): (.+)/) || [null, '', line]
+    if (!speakers.includes(name)) speakers.push(name)
+    return { words, pitch: speakers.indexOf(name) % 2 ? 0.75 : 1.15 }
+  })
+}
+
+function ListenButton({ text, dialogue }) {
   const [playing, setPlaying] = useState(false)
   useEffect(() => () => window.speechSynthesis?.cancel(), [])
   if (!('speechSynthesis' in window)) return null
@@ -21,9 +32,11 @@ function ListenButton({ text }) {
     window.speechSynthesis.cancel()
     if (playing) { setPlaying(false); return }
     // One utterance per sentence: Chrome cuts off long ones
-    const parts = speechText(text).match(/[^.!?]+[.!?]*["”]?\s*/g) || []
-    parts.forEach((part, i) => {
+    const parts = (dialogue ? turns(speechText(text)) : [{ words: speechText(text), pitch: 1 }])
+      .flatMap(({ words, pitch }) => (words.match(/[^.!?]+[.!?]*["”]?\s*/g) || []).map(part => ({ part, pitch })))
+    parts.forEach(({ part, pitch }, i) => {
       const u = new SpeechSynthesisUtterance(part)
+      u.pitch = pitch
       u.lang = 'en-GB'
       u.rate = 0.9
       if (i === parts.length - 1) u.onend = () => setPlaying(false)
@@ -80,6 +93,7 @@ export default function BookEntry({ entry, back, action, opener = true }) {
     a: ({ href, children }) => (href === '#say'
       ? <button type="button" className="book-say" onClick={() => say(String(children))}><Icon name="speaker" size={15} /><span>{children}</span></button>
       : <a href={href}>{children}</a>),
+    img: ({ src, alt }) => <PracticeMap name={src.replace('#map-', '')} title={alt} />,
     input: () => null,
     li: ({ node, className, children }) => {
       if (!className?.includes('task-list-item')) return <li>{children}</li>
@@ -110,8 +124,9 @@ export default function BookEntry({ entry, back, action, opener = true }) {
     const Heading = `h${Math.max(2, b.level - 1)}`
     return (
       <section key={b.id} id={`${entry.id}-${b.id}`} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
-        {b.heading && <Heading>{b.heading}</Heading>}
-        {b.heading === 'Answers' ? <details className="book-answers"><summary>Check your answers</summary>{md(b.body)}</details>
+        {b.heading && b.heading !== 'Script' && <Heading>{b.heading}</Heading>}
+        {b.heading === 'Script' ? <><ListenButton text={b.body} dialogue /><details className="book-answers"><summary>Show the script</summary>{md(b.body)}</details></>
+          : b.heading === 'Answers' ? <details className="book-answers"><summary>Check your answers</summary>{md(b.body)}</details>
           : isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
       </section>
     )

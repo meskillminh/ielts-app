@@ -5,8 +5,12 @@ import { getReferenceSections } from './referenceMeta.js'
 const ART = {
   speak_1: 'bubbles', speak_2: 'mic', speak_3: 'house', speak_4: 'heart', speak_5: 'mountain', s6: 'book', s7: 'clock',
   write_1: 'chart', write_2: 'mountain', write_3: 'pencil', write_4: 'chart', write_6: 'clock', write_cmp: 'card',
-  s8: 'laptop', write_7: 'laptop', write_8: 'chart', read_1: 'globe', read_2: 'bubbles', read_3: 'pencil', write_5: 'pencil', speak_pron: 'mic', grammar_1: 'pencil', vocab_collo: 'book',
+  s8: 'laptop', write_7: 'laptop', write_8: 'chart', read_1: 'globe', read_2: 'bubbles', read_3: 'pencil', read_4: 'clock', read_5: 'heart', read_6: 'book',
+  listen_1: 'pencil', listen_2: 'card', listen_3: 'mountain', listen_4: 'clock', s8_people: 'heart', t2_1: 'pencil', t2_1b: 'laptop', t2_2: 'bubbles', t2_3: 'card', write_5: 'pencil', speak_pron: 'mic', grammar_1: 'pencil', vocab_collo: 'book',
 }
+
+// Essay lessons: the Task 1 notes about trends don't apply
+const TASK2 = /^(write_7|t2_)/
 
 // Lesson text is plain text, so anything markdown would read as formatting is escaped
 const esc = (s) => String(s).replace(/([\\*_`[\]<>~|#])/g, '\\$1').replace(/^(\s*)([-+])(?=\s)/gm, '$1\\$2').replace(/^(\s*\d+)([.)])(?=\s)/gm, '$1\\$2')
@@ -125,8 +129,8 @@ function wholeLesson(l) {
   const out = []
   if (l.summary?.length) out.push('### Key takeaways', list(l.summary))
   if (l.structures?.length) {
-    out.push(l.category === 'Reading' ? '### Key patterns' : '### Grammar structures')
-    if (l.category === 'Writing') out.push('**Sentence slots:** Subject · Trend (verb or noun) · Degree · Number · Time')
+    out.push(['Reading', 'Listening'].includes(l.category) ? '### Key patterns' : '### Grammar structures')
+    if (l.category === 'Writing' && !TASK2.test(l.id)) out.push('**Sentence slots:** Subject · Trend (verb or noun) · Degree · Number · Time')
     out.push(...l.structures.flatMap(s => [`#### ${bare(s.name)}`, `**${cell(s.formula)}**`, quote(s.example)]))
   }
   out.push(...getReferenceSections(l).flatMap(s => SECTIONS[s.id](l)))
@@ -135,7 +139,8 @@ function wholeLesson(l) {
       [`[${cell(v.word)}](#say)`, v.pronunciation && cell(v.pronunciation), v.type && `(${cell(v.type)})`].filter(Boolean).join(' '),
       cell(v.definition), cell(v.example)])))
   }
-  out.push(...(l.exercises || []).flatMap(x => [`### ${bare(x.title)}`, paras(x.instructions), ...(x.passage ? ['#### Text', paras(x.passage)] : []),
+  out.push(...(l.exercises || []).flatMap(x => [`### ${bare(x.title)}`, lines(x.instructions),
+    ...(x.map ? [`![Map for ${bare(x.title)}](#map-${x.map})`] : []), ...(x.audio ? ['#### Script', lines(x.audio)] : []), ...(x.passage ? ['#### Text', paras(x.passage)] : []),
     '#### Questions', numbered(x.questions), '#### Answers', numbered(x.answers)]))
   ;(l.practiceExamples || []).forEach((ex, i) => {
     // A whole writing task is too long for a heading
@@ -151,7 +156,7 @@ const groupName = (l) => (l.category === 'Foundations' ? 'Grammar & Vocabulary' 
 
 // sectionIds limits the entry to those reference sections (used by the review screens)
 export function lessonEntry(l, sectionIds) {
-  const [, over, title] = l.title.match(/^(Lesson \d+|Bonus)\s*[-:]\s*(.+)$/) || [null, groupName(l), l.title]
+  const [, over, title] = l.title.match(/^((?:Task 2 )?Lesson [\d.]+|Bonus)\s*[-:]\s*(.+)$/) || [null, groupName(l), l.title]
   const md = sectionIds ? sectionIds.flatMap(id => SECTIONS[id](l)) : wholeLesson(l)
   return { id: l.id, over, title, art: ART[l.id], book: `${groupName(l)} Lessons`, blocks: toBlocks(md.join('\n\n')) }
 }

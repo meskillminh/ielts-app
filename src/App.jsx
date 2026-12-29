@@ -20,6 +20,7 @@ const dailyHash = () => window.location.hash.match(/^#daily(?:\/(.+))?$/)
 // Which lessons each review screen covers
 const REVIEW_SPEAKING = ['Speaking']
 const REVIEW_READING = ['Reading']
+const REVIEW_LISTENING = ['Listening']
 const REVIEW_WRITING = ['Writing', 'Foundations']
 
 const todayKey = () => new Date().toISOString().slice(0, 10)
@@ -38,7 +39,7 @@ function computeStreak(days) {
 }
 
 function App() {
-  // screen: 'dashboard' | 'daily' | 'lesson' | 'vocab' | 'flashcards' | 'methodology' | 'review_speaking' | 'review_writing'
+  // screen: 'dashboard' | 'daily' | 'lesson' | 'vocab' | 'flashcards' | 'methodology' | 'review_speaking' | 'review_writing' | 'review_reading' | 'review_listening'
   const [screen, setScreen] = useState(() => (dailyHash() ? 'daily' : 'dashboard'))
   const [dailyEntry, setDailyEntry] = useState(() => dailyHash()?.[1])
   const [selectedLessonId, setSelectedLessonId] = useState(() => {
@@ -87,6 +88,7 @@ function App() {
   const speakingLessons = allLessons.filter(l => l.category === 'Speaking')
   const writingLessons = allLessons.filter(l => l.category === 'Writing')
   const readingLessons = allLessons.filter(l => l.category === 'Reading')
+  const listeningLessons = allLessons.filter(l => l.category === 'Listening')
   const foundationLessons = allLessons.filter(l => l.category === 'Foundations')
 
   const totalVocab = allLessons.reduce((sum, l) => sum + (l.vocabulary?.length || 0), 0)
@@ -200,6 +202,13 @@ function App() {
         >
           <Icon name="bookopen" size={16} /> Reading Review
         </button>
+        <button
+          type="button"
+          className={`nav-item ${screen === 'review_listening' ? 'active' : ''}`}
+          onClick={() => goTo('review_listening')}
+        >
+          <Icon name="speaker" size={16} /> Listening Review
+        </button>
 
         <div className="category-section">
           <h3>
@@ -225,6 +234,15 @@ function App() {
           </h3>
           <ul>
             {readingLessons.map(renderLessonItem)}
+          </ul>
+        </div>
+
+        <div className="category-section">
+          <h3>
+            <span className="category-icon"><Icon name="speaker" size={13} /></span> Listening
+          </h3>
+          <ul>
+            {listeningLessons.map(renderLessonItem)}
           </ul>
         </div>
 
@@ -292,6 +310,7 @@ function App() {
           {screen === 'review_speaking' && <QuickReview key="speaking" lessons={allLessons} categories={REVIEW_SPEAKING} title="Speaking" art="mic" />}
           {screen === 'review_writing' && <QuickReview key="writing" lessons={allLessons} categories={REVIEW_WRITING} title="Writing" art="pencil" />}
           {screen === 'review_reading' && <QuickReview key="reading" lessons={allLessons} categories={REVIEW_READING} title="Reading" art="globe" />}
+          {screen === 'review_listening' && <QuickReview key="listening" lessons={allLessons} categories={REVIEW_LISTENING} title="Listening" art="mic" />}
           {screen === 'lesson' && currentLesson && (
             <LessonBook
               key={currentLesson.id}

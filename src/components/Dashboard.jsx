@@ -5,7 +5,7 @@ import RunningHead from './RunningHead'
 import Watercolor from './Watercolor'
 import { lessonEntry } from './lessonMarkdown'
 
-const GROUPS = [['Speaking', 'Speaking'], ['Writing', 'Writing'], ['Reading', 'Reading'], ['Foundations', 'Grammar & Vocabulary']]
+const GROUPS = [['Speaking', 'Speaking'], ['Writing', 'Writing'], ['Reading', 'Reading'], ['Listening', 'Listening'], ['Foundations', 'Grammar & Vocabulary']]
 
 function greeting() {
   const h = new Date().getHours()
@@ -47,7 +47,7 @@ export default function Dashboard({ lessons, completed, streakDays, totalVocab, 
             <Watercolor name="bubbles" />
             <p className="book-badge">{greeting()}!</p>
             <h1>Band 6.5 <span>Prep</span></h1>
-            <p>Your IELTS speaking, writing and reading study guide</p>
+            <p>Your IELTS study guide for all four skills</p>
             {resumeLesson && (
               <button type="button" className="book-cta" onClick={() => onOpenLesson(resumeLesson.id)}>
                 <span>Resume {resumeLesson.title}</span> <Icon name="arrowright" size={17} />
