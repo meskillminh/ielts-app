@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Icon from './Icon'
+import Watercolor, { WatercolorFilter } from './Watercolor'
 import { dailyLessons, workbookParts, findEntry } from '../daily/content'
 
 const MODEL = /model answer|speaking sample|speaking script|natural version|short version|natural variation|corrected (answer|version)|structured answer|full practice|^sample \d/i
@@ -10,6 +11,43 @@ const CORRECTIONS = /less natural|original/i
 
 const fmtDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const textOf = (node) => (node.value ?? (node.children || []).map(textOf).join(''))
+
+// "Professional English: Credit card strategy" -> a light line above a heavy headline
+const headline = (entry) => {
+  const title = entry.title.replace(/^\d+\. /, '')
+  const cut = title.match(/^(.+?English(?: Workbook)?): (.+)$/)
+  if (cut) return { over: cut[1], main: cut[2] }
+  return { over: entry.date ? entry.date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '', main: title }
+}
+const folio = (entry) => (entry.date
+  ? entry.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  : entry.title.match(/^\d+/)?.[0] || '')
+const edition = dailyLessons[0]?.date.getFullYear()
+const RunningHead = () => <p className="book-running">{edition} <strong>Daily Speaking</strong></p>
+
+// Groups an entry's blocks into book pages: ### sections, joined while short, split at a sub-heading when long
+function toPages(blocks) {
+  const sections = []
+  for (const b of blocks) {
+    if (b.level <= 3 || !sections.length) sections.push([b])
+    else sections[sections.length - 1].push(b)
+  }
+  const size = (bs) => bs.reduce((n, b) => n + b.heading.length + b.body.length, 0)
+  const pages = []
+  for (const section of sections) {
+    let sec = section
+    while (size(sec) > 2600 && sec.length > 2) {
+      let n = 1
+      while (n < sec.length - 1 && size(sec.slice(0, n + 1)) <= 1900) n += 1
+      pages.push(sec.slice(0, n))
+      sec = sec.slice(n)
+    }
+    const last = pages[pages.length - 1]
+    if (last && size(last) + size(sec) < 1300) last.push(...sec)
+    else pages.push([...sec])
+  }
+  return pages
+}
 const speechText = (s) => s.replace(/[*_`>#]/g, '').replace(/ \/ /g, ' ').trim()
 
 function ListenButton({ text }) {
@@ -44,7 +82,7 @@ function ModelAnswer({ text, hidden, children }) {
     <div className="daily-model">
       {hidden
         ? <p className="daily-hidden">Hidden. Say your own version first, then show it to compare.</p>
-        : <div className="daily-model-text">{children}</div>}
+        : <div className={`daily-model-text ${text.length > 180 ? 'drop-cap' : ''}`}>{children}</div>}
       <ListenButton text={text} />
     </div>
   )
@@ -99,130 +137,100 @@ function Entry({ entry, isDaily }) {
   const isModel = (b) => MODEL.test(b.heading) && b.body && !/^>/m.test(b.body)
   const hasModel = entry.blocks.some(b => isModel(b) || (/^>/m.test(b.body) && !/^>\s*\**(note|core)/im.test(b.body)))
   const jumps = entry.blocks.filter(b => b.level === 3)
+  const pages = toPages(entry.blocks)
+  const { over, main } = headline(entry)
+
+  const block = (b) => {
+    const Heading = `h${Math.max(2, b.level - 1)}`
+    return (
+      <section key={b.id} id={b.id} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
+        {b.heading && <Heading>{b.heading}</Heading>}
+        {isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
+      </section>
+    )
+  }
 
   return (
-    <article className={`daily-entry ${jumps.length > 1 ? 'has-rail' : ''}`}>
-      <a className="daily-back" href="#daily"><Icon name="arrowleft" size={16} /> All daily lessons</a>
-      <header>
-        <h1>{entry.title}</h1>
-        {isDaily && <p>{fmtDate(entry.date)}{entry.time && `, ${entry.time}`}</p>}
-        {entry.goal && <p className="daily-goal">{entry.goal}</p>}
-      </header>
+    <article className="book-entry">
+      <a className="daily-back" href="#daily"><Icon name="arrowleft" size={16} /> Back to the contents</a>
 
-      <div className="daily-columns">
-        <div className="daily-body">
-          {entry.blocks.map(b => {
-            const Heading = `h${Math.max(2, b.level - 1)}`
-            return (
-              <section key={b.id} id={b.id} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
-                {b.heading && <Heading>{b.heading}</Heading>}
-                {isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
-              </section>
-            )
-          })}
+      {pages.map((page, i) => (
+        <div className="book-page" key={page[0].id}>
+          <RunningHead />
+          {i === 0 && (
+            <header className="book-opener">
+              <Watercolor title={entry.title} />
+              <h1>{over && <span>{over}</span>}{main}</h1>
+              {(entry.time || entry.goal) && (
+                <p className="book-byline">
+                  {entry.time && <strong>{entry.time}</strong>}
+                  {entry.goal}
+                </p>
+              )}
+              {jumps.length > 3 && (
+                <nav className="book-contents" aria-label="In this lesson">
+                  {jumps.map(b => (
+                    <button key={b.id} type="button" onClick={() => document.getElementById(b.id)?.scrollIntoView()}>
+                      {b.heading.replace(/^[\d.]+ /, '')}
+                    </button>
+                  ))}
+                </nav>
+              )}
+            </header>
+          )}
+          <div className={`book-columns ${page.length === 1 && /^\|/m.test(page[0].body) ? 'single' : ''}`}>
+            {page.map(block)}
+          </div>
+          <p className="book-folio"><strong>{i + 1}</strong> {isDaily ? fmtDate(entry.date) : main}</p>
         </div>
+      ))}
 
-        {(hasModel || jumps.length > 1) && (
-          <aside className="daily-rail">
-            {hasModel && (
-              <button type="button" className="daily-toggle" onClick={() => setHidden(h => !h)}>
-                {hidden ? 'Show model answers' : 'Hide model answers'}
-              </button>
-            )}
-            {jumps.length > 1 && (
-              <nav aria-label="Lesson sections">
-                {jumps.map(b => (
-                  <button key={b.id} type="button" onClick={() => document.getElementById(b.id)?.scrollIntoView()}>
-                    {b.heading.replace(/^[\d.]+ /, '')}
-                  </button>
-                ))}
-              </nav>
-            )}
-          </aside>
-        )}
-      </div>
+      {hasModel && (
+        <button type="button" className="book-toggle" onClick={() => setHidden(h => !h)}>
+          {hidden ? 'Show model answers' : 'Hide model answers'}
+        </button>
+      )}
     </article>
   )
 }
 
-// The last seven days, marking the ones that have a lesson
-function WeekStrip() {
-  const now = new Date()
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i)
-    return { date, lesson: dailyLessons.find(l => l.date.getTime() === date.getTime()) }
-  })
+// A miniature of the entry's first page, used as its link in the contents
+function PageThumb({ entry }) {
+  const { over, main } = headline(entry)
+  const excerpt = speechText(entry.blocks.map(b => b.body).join(' ').replace(/[|\-:]{2,}|\||\[ \]/g, ' ')).slice(0, 700)
   return (
-    <section className="daily-week" aria-label="Last seven days">
-      <h2>Last 7 days</h2>
-      <ol>
-        {days.map(({ date, lesson }) => {
-          const inner = (
-            <>
-              <span>{date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
-              <strong>{date.getDate()}</strong>
-            </>
-          )
-          return (
-            <li key={date.getTime()}>
-              {lesson
-                ? <a href={`#daily/${lesson.id}`} aria-label={`${fmtDate(date)}: ${lesson.title}`}>{inner}</a>
-                : <span className="empty">{inner}</span>}
-            </li>
-          )
-        })}
-      </ol>
-    </section>
+    <a className="book-page book-thumb" href={`#daily/${entry.id}`}>
+      <RunningHead />
+      <Watercolor title={entry.title} />
+      <h3>{over && <span>{over}</span>}{main}</h3>
+      <p className="book-excerpt" aria-hidden="true">{excerpt}</p>
+      <p className="book-folio"><strong>{folio(entry)}</strong></p>
+    </a>
   )
 }
 
 function Overview() {
   const [latest] = dailyLessons
-  const [part, setPart] = useState(0)
+  const [about, ...parts] = workbookParts
   return (
-    <div className="daily-overview">
-      <header>
-        <h1>Daily Speaking</h1>
-        <p>Read it, hide it, then say it in your own words.</p>
-      </header>
-
-      <div className="daily-top">
-        {latest && (
-          <section className="daily-hero" aria-label="Latest lesson">
-            <p>Latest lesson, {fmtDate(latest.date)}</p>
-            <h2>{latest.title}</h2>
-            <a href={`#daily/${latest.id}`}>Start practising <Icon name="arrowright" size={17} /></a>
-          </section>
-        )}
-        <WeekStrip />
+    <div className="book-overview">
+      <div className="book-grid">
+        <header className="book-page book-cover">
+          <Watercolor title="speaking interview" />
+          <p className="book-badge">{latest ? latest.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : 'Workbook'}</p>
+          <h1>Daily <span>Speaking</span></h1>
+          <p>Read it, hide it, then say it in your own words</p>
+          {latest && <a href={`#daily/${latest.id}`}>Open the latest lesson <Icon name="arrowright" size={17} /></a>}
+        </header>
+        {[...dailyLessons, ...about.sections].map(e => <PageThumb key={e.id} entry={e} />)}
       </div>
 
-      <section>
-        <h2 className="daily-h2">Lessons by day</h2>
-        <div className="daily-days">
-          {dailyLessons.map(l => (
-            <a key={l.id} className="daily-day" href={`#daily/${l.id}`}>
-              <span className="daily-day-date">{l.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
-              <span className="daily-day-title">{l.title}</span>
-              {l.focus && <span className="daily-day-focus">{l.focus}</span>}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="daily-h2">Workbook</h2>
-        <div className="daily-tabs" role="group" aria-label="Workbook parts">
-          {workbookParts.map((p, i) => (
-            <button key={p.title} type="button" aria-pressed={i === part} onClick={() => setPart(i)}>{p.title}</button>
-          ))}
-        </div>
-        <div className="daily-list">
-          {workbookParts[part].sections.map(s => (
-            <a key={s.id} href={`#daily/${s.id}`}>{s.title}<Icon name="arrowright" size={17} /></a>
-          ))}
-        </div>
-      </section>
+      {parts.map(p => (
+        <section key={p.title}>
+          <h2>{p.title}</h2>
+          <div className="book-grid">{p.sections.map(s => <PageThumb key={s.id} entry={s} />)}</div>
+        </section>
+      ))}
     </div>
   )
 }
@@ -233,6 +241,7 @@ export default function DailySpeaking({ entryId }) {
   useEffect(() => { window.scrollTo(0, 0) }, [entryId])
   return (
     <div className="daily content-area" key={entryId}>
+      <WatercolorFilter />
       {entry ? <Entry entry={entry} isDaily={!!entry.date} /> : <Overview />}
     </div>
   )

@@ -12,7 +12,7 @@ Lesson format:
 **Goal:** one sentence
 
 ### 1. Topic
-#### Model answer          -> card with Listen, can be hidden
+#### Model answer          -> text with Listen, can be hidden
 #### Useful expressions    -> table: | Expression | Meaning |
 #### Speaking prompt       -> highlighted question
 ### 2. Corrections         -> table: | Your original attempt | Corrected version |
@@ -20,3 +20,6 @@ Lesson format:
 ```
 
 Any `> quote` is also shown as a model answer.
+
+Each lesson is laid out as book pages. The illustration is picked from words in the title
+(see `RULES` in `src/components/Watercolor.jsx`), so use a title that names the topic.
