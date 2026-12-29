@@ -181,6 +181,108 @@ export const ReferenceSection = ({ id, data }) => {
               </div>
             </div>
           )}
+
+          {data.templateBank.preferAnswer && (
+            <div className="template-card">
+              <div className="template-title">⚖️ "Prefer" Answer Template</div>
+              <div className="template-flow">
+                <div className="template-step">
+                  <span className="step-number">1</span>
+                  <span className="step-label">Opening</span>
+                  <div className="step-options">
+                    {data.templateBank.preferAnswer.openers.map((t, i) => (
+                      <span key={i} className="option-chip">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">2</span>
+                  <span className="step-label">Reason</span>
+                  {data.templateBank.preferAnswer.reasonFormulas.map((r, i) => (
+                    <div key={i} style={{ marginBottom: '0.75rem' }}>
+                      <div className="step-formula">{r.formula}</div>
+                      <div className="expand-example">💡 {r.example}</div>
+                    </div>
+                  ))}
+                  <div className="step-row">
+                    {data.templateBank.preferAnswer.categories.map((c, i) => (
+                      <div key={i} className="step-col">
+                        <div className="step-col-label">{c.name}</div>
+                        {c.vocab.map((v, vIdx) => (
+                          <span key={vIdx} className="option-chip purple">{v}</span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">3</span>
+                  <span className="step-label">Example / Result</span>
+                  <div className="step-options">
+                    {data.templateBank.preferAnswer.examples.map((t, i) => (
+                      <span key={i} className="option-chip blue">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">4</span>
+                  <span className="step-label">Acknowledge the Other Side (Optional)</span>
+                  <div className="step-options">
+                    {data.templateBank.preferAnswer.acknowledgements.map((t, i) => (
+                      <span key={i} className="option-chip orange">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {data.templateBank.movePlace && (
+            <div className="template-card">
+              <div className="template-title">🏙️ "Moving to Another Place" Template</div>
+              <div className="template-flow">
+                <div className="template-step">
+                  <span className="step-number">1</span>
+                  <span className="step-label">Opening</span>
+                  <div className="step-options">
+                    {data.templateBank.movePlace.openers.map((t, i) => (
+                      <span key={i} className="option-chip">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">2</span>
+                  <span className="step-label">What It Offers</span>
+                  <div className="step-formula">"I believe it would offer ___."</div>
+                  <div className="step-options">
+                    {data.templateBank.movePlace.offerings.map((t, i) => (
+                      <span key={i} className="option-chip green">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">3</span>
+                  <span className="step-label">Compare</span>
+                  <div className="step-formula">"Compared to where I live now, it would be ___,"</div>
+                  <div className="step-options">
+                    {data.templateBank.movePlace.comparisons.map((t, i) => (
+                      <span key={i} className="option-chip blue">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="template-step">
+                  <span className="step-number">4</span>
+                  <span className="step-label">Result</span>
+                  <div className="step-formula">"which would ___."</div>
+                  <div className="step-options">
+                    {data.templateBank.movePlace.results.map((t, i) => (
+                      <span key={i} className="option-chip purple">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       );
 
