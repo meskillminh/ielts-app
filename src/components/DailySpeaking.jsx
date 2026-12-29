@@ -159,14 +159,16 @@ function Entry({ entry, isDaily }) {
           <RunningHead />
           {i === 0 && (
             <header className="book-opener">
-              <Watercolor title={entry.title} />
-              <h1>{over && <span>{over}</span>}{main}</h1>
-              {(entry.time || entry.goal) && (
-                <p className="book-byline">
-                  {entry.time && <strong>{entry.time}</strong>}
-                  {entry.goal}
-                </p>
-              )}
+              <div className="book-title">
+                <Watercolor title={entry.title} />
+                <h1>{over && <span>{over}</span>}{main}</h1>
+                {(entry.time || entry.goal) && (
+                  <p className="book-byline">
+                    {entry.time && <strong>{entry.time}</strong>}
+                    {entry.goal}
+                  </p>
+                )}
+              </div>
               {jumps.length > 3 && (
                 <nav className="book-contents" aria-label="In this lesson">
                   {jumps.map(b => (
