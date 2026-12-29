@@ -5,45 +5,22 @@ import Icon from './Icon'
 import Watercolor from './Watercolor'
 import PracticeMap from './PracticeMap'
 import RunningHead from './RunningHead'
-import { fmtDate, headline, say, speechText, toPages } from './bookUtils'
+import { fmtDate, headline, isModel, toPages } from './bookUtils'
+import { play, stop } from './speech'
 
-const MODEL = /model answer|speaking sample|speaking script|natural version|short version|natural variation|corrected (answer|version)|structured answer|full practice|^sample \d|^band [\d.]+|^(it depends|negative) answer$/i
 const PROMPT = /speaking (prompt|question)|follow-up questions|homework/i
 const CORRECTIONS = /less natural|original|^wrong/i
 
 const textOf = (node) => (node.value ?? (node.children || []).map(textOf).join(''))
 
-// A dialogue line starts with the speaker's name, which is not read aloud; each speaker gets a different pitch
-function turns(script) {
-  const speakers = []
-  return script.split('\n').filter(Boolean).map(line => {
-    const [, name, words] = line.match(/^(\w+): (.+)/) || [null, '', line]
-    if (!speakers.includes(name)) speakers.push(name)
-    return { words, pitch: speakers.indexOf(name) % 2 ? 0.75 : 1.15 }
-  })
-}
-
 function ListenButton({ text, dialogue }) {
   const [playing, setPlaying] = useState(false)
-  useEffect(() => () => window.speechSynthesis?.cancel(), [])
-  if (!('speechSynthesis' in window)) return null
+  useEffect(() => () => stop(), [])
 
   const toggle = () => {
-    window.speechSynthesis.cancel()
-    if (playing) { setPlaying(false); return }
-    // One utterance per sentence: Chrome cuts off long ones
-    const parts = (dialogue ? turns(speechText(text)) : [{ words: speechText(text), pitch: 1 }])
-      .flatMap(({ words, pitch }) => (words.match(/[^.!?]+[.!?]*["”]?\s*/g) || []).map(part => ({ part, pitch })))
-    parts.forEach(({ part, pitch }, i) => {
-      const u = new SpeechSynthesisUtterance(part)
-      u.pitch = pitch
-      u.lang = 'en-GB'
-      u.rate = 0.9
-      if (i === parts.length - 1) u.onend = () => setPlaying(false)
-      u.onerror = () => setPlaying(false)
-      window.speechSynthesis.speak(u)
-    })
-    setPlaying(parts.length > 0)
+    if (playing) { stop(); return }
+    play(text, { dialogue, onEnd: () => setPlaying(false) })
+    setPlaying(true)
   }
   return (
     <button type="button" className="daily-listen" onClick={toggle}>
@@ -91,7 +68,7 @@ export default function BookEntry({ entry, back, action, opener = true }) {
     },
     // [word](#say) is a word that can be heard
     a: ({ href, children }) => (href === '#say'
-      ? <button type="button" className="book-say" onClick={() => say(String(children))}><Icon name="speaker" size={15} /><span>{children}</span></button>
+      ? <button type="button" className="book-say" onClick={() => play(String(children))}><Icon name="speaker" size={15} /><span>{children}</span></button>
       : <a href={href}>{children}</a>),
     img: ({ src, alt }) => <PracticeMap name={src.replace('#map-', '')} title={alt} />,
     input: () => null,
@@ -114,7 +91,6 @@ export default function BookEntry({ entry, back, action, opener = true }) {
   }), [hidden, checks, entry.id])
 
   const md = (body) => <Markdown remarkPlugins={[remarkGfm]} components={components}>{body}</Markdown>
-  const isModel = (b) => MODEL.test(b.heading) && b.body && !/^>/m.test(b.body)
   const hasModel = entry.blocks.some(b => isModel(b) || (/^>/m.test(b.body) && !/^>\s*\**(note|core)/im.test(b.body)))
   const jumps = entry.blocks.filter(b => b.level === 3)
   const pages = toPages(entry.blocks)

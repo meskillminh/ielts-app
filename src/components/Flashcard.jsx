@@ -59,7 +59,7 @@ const Flashcard = ({ data }) => {
             <span className="card-type">{currentItem.type}</span>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
               <h2 className="card-title" style={{ margin: 0 }}>{currentItem.front}</h2>
-              <SpeakButton text={currentItem.front} size={22} />
+              {currentItem.type === 'Vocabulary' && <SpeakButton text={currentItem.front} size={22} />}
             </div>
             {currentItem.phonetic && <div className="card-pronunciation">{currentItem.phonetic}</div>}
             <div className="fc-hint">Click to flip</div>

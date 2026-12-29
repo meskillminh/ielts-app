@@ -1,16 +1,12 @@
 import Icon from './Icon';
+import { play } from './speech';
 
 // Accessible pronunciation control. Real <button>, keyboard + screen-reader friendly,
-// 44x44 tap target, British accent, slightly slowed for learners.
+// 44x44 tap target.
 const SpeakButton = ({ text, size = 20, className = '' }) => {
   const speak = (e) => {
     e.stopPropagation();
-    if (!('speechSynthesis' in window)) return;
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-GB';
-    utter.rate = 0.9;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
+    play(text);
   };
 
   return (

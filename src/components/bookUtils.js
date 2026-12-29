@@ -52,12 +52,9 @@ export function toPages(blocks) {
   return pages
 }
 
-// Reads one word or phrase aloud
-export function say(text) {
-  if (!('speechSynthesis' in window)) return
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = 'en-GB'
-  u.rate = 0.9
-  window.speechSynthesis.cancel()
-  window.speechSynthesis.speak(u)
-}
+// A block whose whole text is a model answer, shown with a Listen button
+const MODEL = /model answer|speaking sample|speaking script|natural version|short version|natural variation|corrected (answer|version)|structured answer|full practice|^sample \d|^band [\d.]+|^(it depends|negative) answer$/i
+export const isModel = (b) => MODEL.test(b.heading) && b.body && !/^>/m.test(b.body)
+
+// Vocabulary Bank words: some in the data start with a stray capital, as in "N media"
+export const wordOf = (w) => w.word.replace(/^[A-Z\s]+/, '').trim() || w.word

@@ -23,3 +23,5 @@ Any `> quote` is also shown as a model answer.
 
 Each lesson is laid out as book pages. The illustration is picked from words in the title
 (see `RULES` in `src/components/Watercolor.jsx`), so use a title that names the topic.
+
+After adding a lesson, record its model answers: see `tools/audio/README.md`.

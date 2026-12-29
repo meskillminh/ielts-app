@@ -4,7 +4,8 @@ import Icon from './Icon'
 import PageThumb from './PageThumb'
 import RunningHead from './RunningHead'
 import Watercolor from './Watercolor'
-import { say } from './bookUtils'
+import { wordOf } from './bookUtils'
+import { play } from './speech'
 
 const ART = {
   media_and_advertising: 'film', globalization: 'globe', education: 'book', culture_and_traditions: 'house',
@@ -12,8 +13,6 @@ const ART = {
   technology: 'laptop', technology_and_innovation: 'chart',
 }
 const PER_PAGE = 15
-// Some words in the data start with a stray capital, as in "N media"
-const wordOf = (w) => w.word.replace(/^[A-Z\s]+/, '').trim() || w.word
 const topics = vocabTopics.map(t => ({
   id: t.id,
   title: t.title[0] + t.title.slice(1).toLowerCase(),
@@ -54,7 +53,7 @@ function Topic({ topic, onBack }) {
                 {page.map((w, n) => (
                   <tr key={n}>
                     <td>
-                      <button type="button" className="book-say" onClick={() => say(wordOf(w))}><Icon name="speaker" size={15} /><span>{wordOf(w)}</span></button>
+                      <button type="button" className="book-say" onClick={() => play(wordOf(w))}><Icon name="speaker" size={15} /><span>{wordOf(w)}</span></button>
                       {w.type && `(${w.type})`}
                     </td>
                     <td lang="vi">{w.meaning}</td>
