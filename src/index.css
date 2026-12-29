@@ -1,41 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* ============================================================
    IELTS Target 6.5 — Design tokens (Build Spec v1.0)
-   Paper, not glass. Ink is the emphasis colour.
+   Cool neutrals, one blue accent, Be Vietnam Pro throughout.
    ============================================================ */
 :root {
   /* Canvas & surfaces */
-  --canvas: #F6F4EF;
+  --canvas: #F5F7FA;
   --surface: #FFFFFF;
-  --surface-sunk: #FBFAF7;
+  --surface-sunk: #F8FAFC;
 
   /* Ink & text */
-  --ink: #1C2433;
-  --text-primary: #1C2433;
-  --text-secondary: #6A7183;
-  --text-muted: #9AA0AE;
+  --ink: #111827;
+  --text-primary: #111827;
+  --text-secondary: #566074;
+  --text-muted: #80899B;
 
   /* Hairline */
-  --border: #E8E4DA;
+  --border: #E2E7EF;
 
   /* Meaning colours */
-  --indigo: #3D4EAE;   /* Speaking / primary accent */
+  --indigo: #2F54EB;   /* Speaking / primary accent */
   --purple: #6E56C9;   /* Sentence structures */
   --green:  #2E9E6B;   /* Vocabulary */
   --amber:  #B67F2A;   /* Writing / homework */
   --red:    #C9503C;   /* Errors */
 
   /* Tint pairs (badge / soft backgrounds) */
-  --indigo-tint: #EEEFFA;
+  --indigo-tint: #EAF0FF;
   --purple-tint: #F0EDFA;
   --green-tint:  #E8F5EE;
   --amber-tint:  #F7EFDF;
   --red-tint:    #F8ECE8;
 
   /* Typography */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
 
   /* Radius */
@@ -48,7 +48,7 @@
   --shadow-card: 0 1px 2px rgba(20, 30, 50, 0.04);
   --shadow-raised: 0 18px 44px rgba(28, 36, 51, 0.08);
   --shadow-raised-dark: 0 18px 44px rgba(28, 36, 51, 0.16);
-  --focus-ring: 0 0 0 3px rgba(61, 78, 174, 0.35);
+  --focus-ring: 0 0 0 3px rgba(47, 84, 235, 0.35);
 
   /* Motion */
   --motion-fast: 0.15s;
@@ -154,7 +154,7 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--ink);
+  background: var(--indigo);
   color: #fff;
   display: grid;
   place-items: center;
@@ -429,8 +429,8 @@ button {
 
 header h1 {
   font-family: var(--font-serif);
-  font-size: 2.4rem;
-  font-weight: 500;
+  font-size: 2.15rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--ink);
@@ -463,7 +463,7 @@ header p {
 .progress-track {
   height: 7px;
   border-radius: 999px;
-  background: #EFEBE1;
+  background: #E6EBF3;
   overflow: hidden;
 }
 .progress-fill {
@@ -527,9 +527,9 @@ header p {
 .tab-btn:hover { border-color: var(--text-muted); }
 
 .tab-btn.active {
-  background: var(--ink);
+  background: var(--indigo);
   color: #fff;
-  border-color: var(--ink);
+  border-color: var(--indigo);
 }
 
 /* Content fade on tab switch */
@@ -557,7 +557,7 @@ header p {
 .dash-greeting h1 {
   font-family: var(--font-serif);
   font-size: 2.15rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
   line-height: 1.1;
@@ -582,11 +582,11 @@ header p {
 
 /* Dark "Continue where you left off" hero */
 .continue-hero {
-  background: var(--ink);
-  color: #fff;
+  background: var(--indigo-tint);
+  color: var(--ink);
   border-radius: var(--radius-hero);
   padding: 1.8rem 2rem;
-  box-shadow: var(--shadow-raised-dark);
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -601,29 +601,29 @@ header p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--indigo);
   margin-bottom: 0.5rem;
 }
 
 .continue-title {
   font-family: var(--font-serif);
   font-size: 1.55rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: 0.3rem;
 }
 
 .continue-meta {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-secondary);
 }
 
 .continue-hero .progress-track {
-  background: rgba(255, 255, 255, 0.15);
+  background: #fff;
   margin-top: 0.9rem;
   max-width: 380px;
 }
-.continue-hero .progress-fill { background: #fff; }
+.continue-hero .progress-fill { background: var(--indigo); }
 
 .resume-btn {
   display: inline-flex;
@@ -633,15 +633,15 @@ header p {
   padding: 0.8rem 1.6rem;
   border: none;
   border-radius: var(--radius-btn);
-  background: #fff;
-  color: var(--ink);
+  background: var(--indigo);
+  color: #fff;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
   transition: var(--transition);
   flex-shrink: 0;
 }
-.resume-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
+.resume-btn:hover { background: #2443C4; }
 
 /* Stat tiles */
 .stat-tiles {
@@ -661,7 +661,7 @@ header p {
 .stat-tile-value {
   font-family: var(--font-serif);
   font-size: 1.9rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.15;
 }
@@ -1054,9 +1054,9 @@ header p {
 /* Back = ink fill */
 .flashcard-back {
   transform: rotateY(180deg);
-  background: var(--ink);
-  color: #fff;
-  box-shadow: var(--shadow-raised-dark);
+  background: var(--indigo-tint);
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .card-type {
@@ -1069,12 +1069,12 @@ header p {
   color: var(--text-muted);
 }
 
-.flashcard-back .card-type { color: rgba(255, 255, 255, 0.5); }
+.flashcard-back .card-type { color: var(--indigo); }
 
 .card-title {
   font-family: var(--font-serif);
   font-size: 2.5rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
   margin-bottom: 0.4rem;
@@ -1097,7 +1097,7 @@ header p {
 
 .card-definition {
   font-size: 1.15rem;
-  color: #fff;
+  color: var(--ink);
   margin-bottom: 1.15rem;
   line-height: 1.5;
 }
@@ -1105,10 +1105,10 @@ header p {
 .card-example {
   font-family: var(--font-serif);
   font-style: italic;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
   font-size: 1rem;
   padding: 0.85rem 1rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: #fff;
   border-radius: 10px;
   line-height: 1.55;
 }
@@ -1144,13 +1144,13 @@ header p {
 .control-btn.flip-btn {
   width: auto;
   padding: 0 1.5rem;
-  background: var(--ink);
+  background: var(--indigo);
   color: #fff;
-  border-color: var(--ink);
+  border-color: var(--indigo);
   font-size: 0.88rem;
   font-weight: 700;
 }
-.control-btn.flip-btn:hover:not(:disabled) { background: #2A3347; }
+.control-btn.flip-btn:hover:not(:disabled) { background: #2443C4; }
 
 .progress {
   color: var(--text-secondary);
@@ -1253,7 +1253,7 @@ header p {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--ink);
+  background: var(--indigo);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1454,9 +1454,9 @@ header p {
 .reference-tab:hover { border-color: var(--text-muted); }
 
 .reference-tab.active {
-  background: var(--ink);
+  background: var(--indigo);
   color: #fff;
-  border-color: var(--ink);
+  border-color: var(--indigo);
 }
 
 .reference-content { animation: fadeIn var(--motion-fade) ease-out; }
@@ -1619,7 +1619,7 @@ header p {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--indigo);
   color: #fff;
   display: flex;
   align-items: center;
@@ -2346,7 +2346,7 @@ header p {
   flex-direction: column;
   gap: 0.6rem;
   padding: 0.85rem;
-  background: rgba(246, 244, 239, 0.92);
+  background: rgba(245, 247, 250, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -2382,7 +2382,7 @@ header p {
   transition: var(--transition);
 }
 .qr-chip:hover { border-color: var(--text-muted); }
-.qr-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.qr-chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
 
 .qr-actions { display: flex; gap: 0.5rem; }
 

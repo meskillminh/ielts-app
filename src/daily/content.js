@@ -54,7 +54,7 @@ for (const chunk of workbookRaw.split(/^(?=#{1,2} )/m)) {
   if (/^# PART/.test(head)) {
     workbookParts.push({ title: partTitle(title), sections: [] })
   } else if (/^## /.test(head)) {
-    if (!workbookParts.length) workbookParts.push({ title: 'About this workbook', sections: [] })
+    if (!workbookParts.length) workbookParts.push({ title: 'About', sections: [] })
     const num = title.match(/^(\d+)\. /)
     workbookParts[workbookParts.length - 1].sections.push({
       id: num ? `workbook-${num[1]}` : `workbook-${title.toLowerCase().replace(/\W+/g, '-')}`,

@@ -101,84 +101,110 @@ function Entry({ entry, isDaily }) {
   const jumps = entry.blocks.filter(b => b.level === 3)
 
   return (
-    <article className="daily-entry">
+    <article className={`daily-entry ${jumps.length > 1 ? 'has-rail' : ''}`}>
       <a className="daily-back" href="#daily"><Icon name="arrowleft" size={16} /> All daily lessons</a>
       <header>
         <h1>{entry.title}</h1>
         {isDaily && <p>{fmtDate(entry.date)}{entry.time && `, ${entry.time}`}</p>}
-        {entry.focus && <p><strong>Focus:</strong> {entry.focus}</p>}
-        {entry.goal && <p><strong>Goal:</strong> {entry.goal}</p>}
+        {entry.goal && <p className="daily-goal">{entry.goal}</p>}
       </header>
 
-      {jumps.length > 1 && (
-        <nav className="daily-jumps" aria-label="Lesson sections">
-          {jumps.map(b => (
-            <button
-              key={b.id}
-              type="button"
-              className="qr-chip"
-              onClick={() => document.getElementById(b.id)?.scrollIntoView()}
-            >
-              {b.heading.replace(/^[\d.]+ /, '')}
-            </button>
-          ))}
-        </nav>
-      )}
-
-      {hasModel && (
-        <div className="daily-toolbar">
-          <button type="button" className="daily-toggle" aria-pressed={hidden} onClick={() => setHidden(h => !h)}>
-            {hidden ? 'Show model answers' : 'Hide model answers'}
-          </button>
+      <div className="daily-columns">
+        <div className="daily-body">
+          {entry.blocks.map(b => {
+            const Heading = `h${Math.max(2, b.level - 1)}`
+            return (
+              <section key={b.id} id={b.id} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
+                {b.heading && <Heading>{b.heading}</Heading>}
+                {isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
+              </section>
+            )
+          })}
         </div>
-      )}
 
-      {entry.blocks.map(b => {
-        const Heading = `h${Math.max(2, b.level - 1)}`
-        return (
-          <section key={b.id} id={b.id} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
-            {b.heading && <Heading>{b.heading}</Heading>}
-            {isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
-          </section>
-        )
-      })}
+        {(hasModel || jumps.length > 1) && (
+          <aside className="daily-rail">
+            {hasModel && (
+              <button type="button" className="daily-toggle" onClick={() => setHidden(h => !h)}>
+                {hidden ? 'Show model answers' : 'Hide model answers'}
+              </button>
+            )}
+            {jumps.length > 1 && (
+              <nav aria-label="Lesson sections">
+                {jumps.map(b => (
+                  <button key={b.id} type="button" onClick={() => document.getElementById(b.id)?.scrollIntoView()}>
+                    {b.heading.replace(/^[\d.]+ /, '')}
+                  </button>
+                ))}
+              </nav>
+            )}
+          </aside>
+        )}
+      </div>
     </article>
+  )
+}
+
+// The last seven days, marking the ones that have a lesson
+function WeekStrip() {
+  const now = new Date()
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i)
+    return { date, lesson: dailyLessons.find(l => l.date.getTime() === date.getTime()) }
+  })
+  return (
+    <section className="daily-week" aria-label="Last seven days">
+      <h2>Last 7 days</h2>
+      <ol>
+        {days.map(({ date, lesson }) => {
+          const inner = (
+            <>
+              <span>{date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
+              <strong>{date.getDate()}</strong>
+            </>
+          )
+          return (
+            <li key={date.getTime()}>
+              {lesson
+                ? <a href={`#daily/${lesson.id}`} aria-label={`${fmtDate(date)}: ${lesson.title}`}>{inner}</a>
+                : <span className="empty">{inner}</span>}
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   )
 }
 
 function Overview() {
   const [latest] = dailyLessons
+  const [part, setPart] = useState(0)
   return (
     <div className="daily-overview">
       <header>
         <h1>Daily Speaking</h1>
-        <p>One short lesson from each day's practice. Read it, hide it, then say it in your own words.</p>
+        <p>Read it, hide it, then say it in your own words.</p>
       </header>
 
-      {latest && (
-        <section className="continue-hero" aria-label="Latest lesson">
-          <div className="continue-hero-info">
-            <p className="daily-hero-date">Latest lesson, {fmtDate(latest.date)}</p>
-            <h2 className="daily-hero-title">{latest.title}</h2>
-            {latest.time && <p className="daily-hero-date">{latest.time}</p>}
-          </div>
-          <a className="resume-btn" href={`#daily/${latest.id}`}>Start practising</a>
-        </section>
-      )}
+      <div className="daily-top">
+        {latest && (
+          <section className="daily-hero" aria-label="Latest lesson">
+            <p>Latest lesson, {fmtDate(latest.date)}</p>
+            <h2>{latest.title}</h2>
+            <a href={`#daily/${latest.id}`}>Start practising <Icon name="arrowright" size={17} /></a>
+          </section>
+        )}
+        <WeekStrip />
+      </div>
 
       <section>
         <h2 className="daily-h2">Lessons by day</h2>
         <div className="daily-days">
           {dailyLessons.map(l => (
             <a key={l.id} className="daily-day" href={`#daily/${l.id}`}>
-              <span className="daily-day-date">
-                <strong>{l.date.getDate()}</strong>
-                {l.date.toLocaleDateString('en-GB', { month: 'short' })}
-              </span>
-              <span>
-                <span className="daily-day-title">{l.title}</span>
-                {l.focus && <span className="daily-day-focus">{l.focus}</span>}
-              </span>
+              <span className="daily-day-date">{l.date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+              <span className="daily-day-title">{l.title}</span>
+              {l.focus && <span className="daily-day-focus">{l.focus}</span>}
             </a>
           ))}
         </div>
@@ -186,12 +212,14 @@ function Overview() {
 
       <section>
         <h2 className="daily-h2">Workbook</h2>
-        <div className="daily-parts">
-          {workbookParts.map(p => (
-            <section key={p.title} className="daily-part">
-              <h3>{p.title}</h3>
-              {p.sections.map(s => <a key={s.id} href={`#daily/${s.id}`}>{s.title}</a>)}
-            </section>
+        <div className="daily-tabs" role="group" aria-label="Workbook parts">
+          {workbookParts.map((p, i) => (
+            <button key={p.title} type="button" aria-pressed={i === part} onClick={() => setPart(i)}>{p.title}</button>
+          ))}
+        </div>
+        <div className="daily-list">
+          {workbookParts[part].sections.map(s => (
+            <a key={s.id} href={`#daily/${s.id}`}>{s.title}<Icon name="arrowright" size={17} /></a>
           ))}
         </div>
       </section>
