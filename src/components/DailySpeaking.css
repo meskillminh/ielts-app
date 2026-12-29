@@ -126,6 +126,9 @@
 .daily td:nth-child(2):nth-last-child(2) { width: 32%; }
 .book-say { display: flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0; border: 0; background: none; color: var(--book-blue); font-size: 1em; font-weight: 700; text-align: left; cursor: pointer; }
 .book-say svg { flex: none; }
+.book-hear { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -5px 0 -5px 3px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--book-blue); vertical-align: middle; cursor: pointer; }
+.book-hear:hover, .book-hear[aria-pressed="true"] { background: color-mix(in srgb, var(--book-blue) 14%, transparent); }
+.book-ipa { white-space: normal; overflow-wrap: anywhere; }
 .book-say:hover span { text-decoration: underline; }
 .lesson-book .book-columns p { break-inside: avoid; }
 

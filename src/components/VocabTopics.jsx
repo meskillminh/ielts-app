@@ -6,6 +6,7 @@ import RunningHead from './RunningHead'
 import Watercolor from './Watercolor'
 import { wordOf } from './bookUtils'
 import { play } from './speech'
+import { ipaOf, sentenceOf } from './sayText'
 
 const ART = {
   media_and_advertising: 'film', globalization: 'globe', education: 'book', culture_and_traditions: 'house',
@@ -21,6 +22,10 @@ const topics = vocabTopics.map(t => ({
   words: t.words,
   excerpt: t.words.map(w => `${wordOf(w)}: ${w.meaning}`).join('. ').slice(0, 700),
 }))
+
+const Hear = ({ text }) => text && (
+  <button type="button" className="book-hear" title="Listen" aria-label={`Listen: ${text.slice(0, 60)}`} onClick={() => play(text)}><Icon name="speaker" size={15} /></button>
+)
 
 function Topic({ topic, onBack }) {
   const [query, setQuery] = useState('')
@@ -54,10 +59,10 @@ function Topic({ topic, onBack }) {
                   <tr key={n}>
                     <td>
                       <button type="button" className="book-say" onClick={() => play(wordOf(w))}><Icon name="speaker" size={15} /><span>{wordOf(w)}</span></button>
-                      {w.type && `(${w.type})`}
+                      {ipaOf(wordOf(w)) && <span className="book-ipa">/{ipaOf(wordOf(w))}/</span>} {w.type && `(${w.type})`}
                     </td>
                     <td lang="vi">{w.meaning}</td>
-                    <td>{w.example}{w.example_vi && <small lang="vi">{w.example_vi}</small>}</td>
+                    <td>{w.example}<Hear text={sentenceOf(w.example || '')} />{w.example_vi && <small lang="vi">{w.example_vi}</small>}</td>
                   </tr>
                 ))}
               </tbody>

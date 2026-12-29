@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import SpeakButton from './SpeakButton';
+import { ipaOf, sentenceOf } from './sayText';
 
 const Flashcard = ({ data }) => {
   // Combine vocabulary and structures for practice
-  const vocabItems = data.vocabulary ? data.vocabulary.map(v => ({ type: 'Vocabulary', front: v.word, phonetic: v.pronunciation, backDef: v.definition, backEx: v.example })) : [];
+  const vocabItems = data.vocabulary ? data.vocabulary.map(v => ({ type: 'Vocabulary', front: v.word, phonetic: ipaOf(v.word) && `/${ipaOf(v.word)}/`, backDef: v.definition, backEx: v.example })) : [];
   const structItems = data.structures ? data.structures.map(s => ({ type: 'Grammar', front: s.name, phonetic: s.formula, backDef: "Structure formula used for complexity.", backEx: s.example })) : [];
 
   const items = [...vocabItems, ...structItems];
@@ -46,6 +47,7 @@ const Flashcard = ({ data }) => {
   if (items.length === 0) return <div style={{ textAlign: 'center', color: 'var(--text-secondary)', marginTop: '2rem' }}>No flashcards available for this lesson yet.</div>;
 
   const currentItem = items[currentIndex];
+  const example = sentenceOf(currentItem.backEx || '');
 
   return (
     <div className="flashcard-view">
@@ -70,6 +72,7 @@ const Flashcard = ({ data }) => {
             <span className="card-type">Definition &amp; Example</span>
             <div className="card-definition">{currentItem.backDef}</div>
             <div className="card-example">"{currentItem.backEx}"</div>
+            {isFlipped && example && <SpeakButton text={example} size={22} />}
           </div>
 
         </div>

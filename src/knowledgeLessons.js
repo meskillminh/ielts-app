@@ -22,12 +22,12 @@ export const writingTask2Lesson = {
     { id: 74, name: "Kết bài (Conclusion)", formula: "In conclusion, + tóm tắt + nhắc lại quan điểm (KHÔNG thêm ý mới).", example: "In conclusion, although free education has advantages, a means-tested system is, in my view, the most equitable approach." }
   ],
   vocabulary: [
-    { id: 7001, word: "to what extent do you agree", pronunciation: "/tə wɒt ɪkˈstent/", definition: "mức độ bạn đồng ý (dạng đề Opinion)", example: "To what extent do you agree or disagree?", type: "phrase" },
-    { id: 7002, word: "argue / claim / maintain", pronunciation: "/ˈɑːɡjuː/", definition: "lập luận / cho rằng (nêu quan điểm người khác)", example: "Critics argue that the policy is unfair.", type: "verb" },
-    { id: 7003, word: "proponents / opponents", pronunciation: "/prəˈpəʊnənts/", definition: "người ủng hộ / phản đối", example: "Proponents of the plan highlight its benefits.", type: "noun" },
-    { id: 7004, word: "a means-tested system", pronunciation: "/miːnz ˈtestɪd/", definition: "hệ thống xét theo thu nhập", example: "A means-tested system supports those in need.", type: "phrase" },
-    { id: 7005, word: "outweigh", pronunciation: "/ˌaʊtˈweɪ/", definition: "vượt trội hơn (dùng cho Adv/Disadv)", example: "The benefits clearly outweigh the drawbacks.", type: "verb" },
-    { id: 7006, word: "address an issue", pronunciation: "/əˈdres/", definition: "giải quyết một vấn đề", example: "Governments must address this issue urgently.", type: "collocation" }
+    { id: 7001, word: "to what extent do you agree", definition: "mức độ bạn đồng ý (dạng đề Opinion)", example: "To what extent do you agree or disagree?", type: "phrase" },
+    { id: 7002, word: "argue / claim / maintain", definition: "lập luận / cho rằng (nêu quan điểm người khác)", example: "Critics argue that the policy is unfair.", type: "verb" },
+    { id: 7003, word: "proponents / opponents", definition: "người ủng hộ / phản đối", example: "Proponents of the plan highlight its benefits.", type: "noun" },
+    { id: 7004, word: "a means-tested system", definition: "hệ thống xét theo thu nhập", example: "A means-tested system supports those in need.", type: "phrase" },
+    { id: 7005, word: "outweigh", definition: "vượt trội hơn (dùng cho Adv/Disadv)", example: "The benefits clearly outweigh the drawbacks.", type: "verb" },
+    { id: 7006, word: "address an issue", definition: "giải quyết một vấn đề", example: "Governments must address this issue urgently.", type: "collocation" }
   ],
   topicSections: [
     {
@@ -119,12 +119,12 @@ export const grammarLesson = {
     { id: 87, name: "7. Đảo ngữ (Inversion)", formula: "Not only + aux + S + V, but also… · Rarely / Never + aux + S + V.", example: "Not only does exercise improve health, but it also reduces stress." }
   ],
   vocabulary: [
-    { id: 8001, word: "although / even though", pronunciation: "/ɔːlˈðəʊ/", definition: "mặc dù (nối tương phản, theo sau là mệnh đề)", example: "Although it was raining, they continued.", type: "conjunction" },
-    { id: 8002, word: "despite / in spite of", pronunciation: "/dɪˈspaɪt/", definition: "mặc dù (theo sau là N / V-ing, KHÔNG phải mệnh đề)", example: "Despite the rain, they continued.", type: "preposition" },
-    { id: 8003, word: "whereas / while", pronunciation: "/weərˈæz/", definition: "trong khi (so sánh tương phản)", example: "Cities are crowded, whereas the countryside is calm.", type: "conjunction" },
-    { id: 8004, word: "which / that", pronunciation: "/wɪtʃ/", definition: "mệnh đề quan hệ cho vật (which có dấu phẩy, that không)", example: "The plan, which was costly, succeeded.", type: "relative pronoun" },
-    { id: 8005, word: "would / could / might", pronunciation: "/wʊd/", definition: "động từ khuyết thiếu cho giả định / khả năng", example: "This would reduce pollution significantly.", type: "modal" },
-    { id: 8006, word: "nominalisation", pronunciation: "/ˌnɒmɪnəlaɪˈzeɪʃn/", definition: "biến động từ/mệnh đề thành danh từ (giọng học thuật)", example: "develop → the development of…", type: "noun" }
+    { id: 8001, word: "although / even though", definition: "mặc dù (nối tương phản, theo sau là mệnh đề)", example: "Although it was raining, they continued.", type: "conjunction" },
+    { id: 8002, word: "despite / in spite of", definition: "mặc dù (theo sau là N / V-ing, KHÔNG phải mệnh đề)", example: "Despite the rain, they continued.", type: "preposition" },
+    { id: 8003, word: "whereas / while", definition: "trong khi (so sánh tương phản)", example: "Cities are crowded, whereas the countryside is calm.", type: "conjunction" },
+    { id: 8004, word: "which / that", definition: "mệnh đề quan hệ cho vật (which có dấu phẩy, that không)", example: "The plan, which was costly, succeeded.", type: "relative pronoun" },
+    { id: 8005, word: "would / could / might", definition: "động từ khuyết thiếu cho giả định / khả năng", example: "This would reduce pollution significantly.", type: "modal" },
+    { id: 8006, word: "nominalisation", definition: "biến động từ/mệnh đề thành danh từ (giọng học thuật)", example: "develop → the development of…", type: "noun" }
   ],
   referenceCards: {
     tabLabel: "📐 Article + Cohesion",
@@ -183,16 +183,16 @@ export const vocabularyLesson = {
     { id: 93, name: "Nâng cấp từ yếu → từ mạnh", formula: "big problem → pressing issue · very bad → severe · a lot of → a substantial amount of", example: "Air pollution is a pressing issue in major cities." }
   ],
   vocabulary: [
-    { id: 9001, word: "demonstrate", pronunciation: "/ˈdemənstreɪt/", definition: "chứng minh, cho thấy", example: "Studies demonstrate a clear link between diet and health.", type: "verb" },
-    { id: 9002, word: "facilitate", pronunciation: "/fəˈsɪlɪteɪt/", definition: "tạo điều kiện, hỗ trợ", example: "Technology facilitates communication across borders.", type: "verb" },
-    { id: 9003, word: "implement", pronunciation: "/ˈɪmplɪment/", definition: "triển khai, thực thi (chính sách)", example: "The city implemented a recycling scheme.", type: "verb" },
-    { id: 9004, word: "mitigate", pronunciation: "/ˈmɪtɪɡeɪt/", definition: "giảm thiểu (tác hại)", example: "Planting trees can mitigate the effects of pollution.", type: "verb" },
-    { id: 9005, word: "pressing issue", pronunciation: "/ˈpresɪŋ ˈɪʃuː/", definition: "vấn đề cấp bách", example: "Unemployment remains a pressing issue.", type: "collocation" },
-    { id: 9006, word: "sustainable", pronunciation: "/səˈsteɪnəbl/", definition: "bền vững", example: "We need sustainable solutions to energy demand.", type: "adj" },
-    { id: 9007, word: "detrimental", pronunciation: "/ˌdetrɪˈmentl/", definition: "có hại", example: "Junk food is detrimental to health.", type: "adj" },
-    { id: 9008, word: "substantial", pronunciation: "/səbˈstænʃl/", definition: "đáng kể, lớn", example: "A substantial number of people commute by car.", type: "adj" },
-    { id: 9009, word: "alleviate", pronunciation: "/əˈliːvieɪt/", definition: "làm dịu, giảm bớt (nghèo đói, áp lực)", example: "The policy aims to alleviate poverty.", type: "verb" },
-    { id: 9010, word: "widespread", pronunciation: "/ˈwaɪdspred/", definition: "phổ biến, lan rộng", example: "Smartphone use is now widespread.", type: "adj" }
+    { id: 9001, word: "demonstrate", definition: "chứng minh, cho thấy", example: "Studies demonstrate a clear link between diet and health.", type: "verb" },
+    { id: 9002, word: "facilitate", definition: "tạo điều kiện, hỗ trợ", example: "Technology facilitates communication across borders.", type: "verb" },
+    { id: 9003, word: "implement", definition: "triển khai, thực thi (chính sách)", example: "The city implemented a recycling scheme.", type: "verb" },
+    { id: 9004, word: "mitigate", definition: "giảm thiểu (tác hại)", example: "Planting trees can mitigate the effects of pollution.", type: "verb" },
+    { id: 9005, word: "pressing issue", definition: "vấn đề cấp bách", example: "Unemployment remains a pressing issue.", type: "collocation" },
+    { id: 9006, word: "sustainable", definition: "bền vững", example: "We need sustainable solutions to energy demand.", type: "adj" },
+    { id: 9007, word: "detrimental", definition: "có hại", example: "Junk food is detrimental to health.", type: "adj" },
+    { id: 9008, word: "substantial", definition: "đáng kể, lớn", example: "A substantial number of people commute by car.", type: "adj" },
+    { id: 9009, word: "alleviate", definition: "làm dịu, giảm bớt (nghèo đói, áp lực)", example: "The policy aims to alleviate poverty.", type: "verb" },
+    { id: 9010, word: "widespread", definition: "phổ biến, lan rộng", example: "Smartphone use is now widespread.", type: "adj" }
   ],
   referenceCards: {
     tabLabel: "🧠 Collocations",
@@ -246,14 +246,14 @@ export const pronunciationLesson = {
     { id: 9104, name: "4. Nối âm (Linking)", formula: "Phụ âm cuối + nguyên âm đầu → nối; /j/ /w/ chèn giữa nguyên âm.", example: "an apple → /ə ˈnæpəl/ · go on → /ɡəʊ wɒn/ · 'this is a' → 'thi-si-sa'." }
   ],
   vocabulary: [
-    { id: 9201, word: "three", pronunciation: "/θriː/", definition: "/θr/ cụm phụ âm khó — lưỡi giữa răng rồi cuộn /r/", example: "I have three books.", type: "drill" },
-    { id: 9202, word: "clothes", pronunciation: "/kləʊðz/", definition: "/ðz/ cuối rất khó — đừng nuốt", example: "I bought new clothes.", type: "drill" },
-    { id: 9203, word: "asked", pronunciation: "/ɑːskt/", definition: "cụm /skt/ cuối — bật cả 3 âm", example: "She asked a question.", type: "drill" },
-    { id: 9204, word: "world", pronunciation: "/wɜːld/", definition: "/ld/ cuối — giữ âm /l/ và /d/", example: "Around the world.", type: "drill" },
-    { id: 9205, word: "comfortable", pronunciation: "/ˈkʌmftəbl/", definition: "trọng âm đầu, nuốt âm giữa", example: "This chair is comfortable.", type: "drill" },
-    { id: 9206, word: "develop", pronunciation: "/dɪˈveləp/", definition: "trọng âm GIỮA (de-VE-lop)", example: "Countries develop quickly.", type: "drill" },
-    { id: 9207, word: "weather", pronunciation: "/ˈweðə/", definition: "/ð/ giữa — không thành 'wezza'", example: "The weather is nice.", type: "drill" },
-    { id: 9208, word: "months", pronunciation: "/mʌnθs/", definition: "/nθs/ cuối cực khó", example: "Six months ago.", type: "drill" }
+    { id: 9201, word: "three", definition: "/θr/ cụm phụ âm khó — lưỡi giữa răng rồi cuộn /r/", example: "I have three books.", type: "drill" },
+    { id: 9202, word: "clothes", definition: "/ðz/ cuối rất khó — đừng nuốt", example: "I bought new clothes.", type: "drill" },
+    { id: 9203, word: "asked", definition: "cụm /skt/ cuối — bật cả 3 âm", example: "She asked a question.", type: "drill" },
+    { id: 9204, word: "world", definition: "/ld/ cuối — giữ âm /l/ và /d/", example: "Around the world.", type: "drill" },
+    { id: 9205, word: "comfortable", definition: "trọng âm đầu, nuốt âm giữa", example: "This chair is comfortable.", type: "drill" },
+    { id: 9206, word: "develop", definition: "trọng âm GIỮA (de-VE-lop)", example: "Countries develop quickly.", type: "drill" },
+    { id: 9207, word: "weather", definition: "/ð/ giữa — không thành 'wezza'", example: "The weather is nice.", type: "drill" },
+    { id: 9208, word: "months", definition: "/nθs/ cuối cực khó", example: "Six months ago.", type: "drill" }
   ],
   referenceCards: {
     tabLabel: "🔊 Sound Fixes",

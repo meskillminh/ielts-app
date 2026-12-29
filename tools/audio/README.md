@@ -5,6 +5,12 @@ The Listen buttons play `public/audio/<key>.mp3`. The files are made ahead of ti
 
 Voices: `am_michael` (American man) for everything, and `af_heart` for women in the Listening dialogues.
 
+What gets a Listen button is decided in `src/components/sayText.js`: every full English sentence or paragraph, and vocabulary words
+(the first column of `Word | Meaning` tables, and `- **phrase** — meaning` lists). Wrong examples, fill-in templates and Vietnamese are left out.
+
+`src/ipa.json` holds the American IPA for every vocabulary word, without slashes, keyed by the word in lower case.
+`jobs.mjs` lists the words that still need IPA and exits with an error until they are added.
+
 After adding or changing lessons, from the repository root:
 
 ```

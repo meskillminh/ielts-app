@@ -56,5 +56,5 @@ export function toPages(blocks) {
 const MODEL = /model answer|speaking sample|speaking script|natural version|short version|natural variation|corrected (answer|version)|structured answer|full practice|^sample \d|^band [\d.]+|^(it depends|negative) answer$/i
 export const isModel = (b) => MODEL.test(b.heading) && b.body && !/^>/m.test(b.body)
 
-// Vocabulary Bank words: some in the data start with a stray capital, as in "N media"
-export const wordOf = (w) => w.word.replace(/^[A-Z\s]+/, '').trim() || w.word
+// Vocabulary Bank words: some in the data start with stray capitals, as in "N media" or "NG poverty"
+export const wordOf = (w) => w.word.replace(/^([A-Z]+\s+)+(?=[a-z])/, '').trim()

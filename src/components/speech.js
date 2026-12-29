@@ -57,7 +57,7 @@ function browserVoice(text, dialogue, end) {
 // Starts reading a text and stops whatever was playing. onEnd runs once, when it finishes or is stopped.
 export function play(text, { dialogue = false, onEnd } = {}) {
   stop()
-  const audio = new Audio(`/audio/${audioKey(text)}.mp3`)
+  const audio = new Audio(`${import.meta.env.BASE_URL}audio/${audioKey(text)}.mp3`)
   player = audio
   finish = onEnd
   const end = () => { if (player === audio) stop() }

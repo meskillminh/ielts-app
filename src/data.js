@@ -30,18 +30,18 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 101, word: "To be into something", pronunciation: "/tuː biː ˈɪntuː ˈsʌmθɪŋ/", definition: "Thích cái gì đó (thay vì nói I like).", example: "I am really into listening to pop music.", type: "idiom" },
-      { id: 102, word: "Bookworm", pronunciation: "/ˈbʊk.wɜːm/", definition: "Mọt sách.", example: "I consider myself a bookworm.", type: "noun" },
-      { id: 103, word: "Stay in shape", pronunciation: "/steɪ ɪn ʃeɪp/", definition: "Giữ dáng.", example: "Playing sports helps me stay in shape.", type: "collocation" },
-      { id: 104, word: "Improve concentration", pronunciation: "/ɪmˈpruːv ˌkɒn.sənˈtreɪ.ʃən/", definition: "Cải thiện sự tập trung.", example: "It improves my concentration.", type: "collocation" },
-      { id: 105, word: "Unwind", pronunciation: "/ʌnˈwaɪnd/", definition: "Thư giãn (sau khi làm việc căng thẳng).", example: "I listen to music in the evening when I want to unwind.", type: "verb" },
-      { id: 131, word: "Clear my mind", pronunciation: "/klɪər maɪ maɪnd/", definition: "Giúp đầu óc nhẹ nhõm, hết lo âu.", example: "Walking is a great way to clear my mind.", type: "collocation" },
-      { id: 132, word: "Recharge my batteries", pronunciation: "/riːˈtʃɑːdʒ maɪ ˈbæt.ər.iz/", definition: "Nạp lại năng lượng (sau khi mệt mỏi).", example: "I take a break to recharge my batteries.", type: "idiom" },
-      { id: 133, word: "Broaden my knowledge", pronunciation: "/ˈbrɔː.dən maɪ ˈnɒl.ɪdʒ/", definition: "Mở rộng kiến thức.", example: "Reading books helps me broaden my knowledge.", type: "collocation" },
-      { id: 134, word: "Sharpen my skills", pronunciation: "/ˈʃɑːr.pən maɪ skɪlz/", definition: "Rèn luyện/làm sắc bén các kỹ năng.", example: "Practice helps me sharpen my skills.", type: "collocation" },
-      { id: 135, word: "Lift my mood", pronunciation: "/lɪft maɪ muːd/", definition: "Làm tâm trạng tốt lên.", example: "Listening to music really lifts my mood.", type: "collocation" },
-      { id: 136, word: "Step out of my comfort zone", pronunciation: "/step aʊt əv maɪ ˈkʌm.fət zəʊn/", definition: "Bước ra khỏi vùng an toàn.", example: "Traveling helps me step out of my comfort zone.", type: "idiom" },
-      { id: 137, word: "A good way to kill time", pronunciation: "/ə ɡʊd weɪ tuː kɪl taɪm/", definition: "Một cách tốt để giết thời gian.", example: "I think reading is a good way to kill time.", type: "phrase" }
+      { id: 101, word: "To be into something", definition: "Thích cái gì đó (thay vì nói I like).", example: "I am really into listening to pop music.", type: "idiom" },
+      { id: 102, word: "Bookworm", definition: "Mọt sách.", example: "I consider myself a bookworm.", type: "noun" },
+      { id: 103, word: "Stay in shape", definition: "Giữ dáng.", example: "Playing sports helps me stay in shape.", type: "collocation" },
+      { id: 104, word: "Improve concentration", definition: "Cải thiện sự tập trung.", example: "It improves my concentration.", type: "collocation" },
+      { id: 105, word: "Unwind", definition: "Thư giãn (sau khi làm việc căng thẳng).", example: "I listen to music in the evening when I want to unwind.", type: "verb" },
+      { id: 131, word: "Clear my mind", definition: "Giúp đầu óc nhẹ nhõm, hết lo âu.", example: "Walking is a great way to clear my mind.", type: "collocation" },
+      { id: 132, word: "Recharge my batteries", definition: "Nạp lại năng lượng (sau khi mệt mỏi).", example: "I take a break to recharge my batteries.", type: "idiom" },
+      { id: 133, word: "Broaden my knowledge", definition: "Mở rộng kiến thức.", example: "Reading books helps me broaden my knowledge.", type: "collocation" },
+      { id: 134, word: "Sharpen my skills", definition: "Rèn luyện/làm sắc bén các kỹ năng.", example: "Practice helps me sharpen my skills.", type: "collocation" },
+      { id: 135, word: "Lift my mood", definition: "Làm tâm trạng tốt lên.", example: "Listening to music really lifts my mood.", type: "collocation" },
+      { id: 136, word: "Step out of my comfort zone", definition: "Bước ra khỏi vùng an toàn.", example: "Traveling helps me step out of my comfort zone.", type: "idiom" },
+      { id: 137, word: "A good way to kill time", definition: "Một cách tốt để giết thời gian.", example: "I think reading is a good way to kill time.", type: "phrase" }
     ],
     whyVocabulary: [
       { category: "Thư giãn & Giải tỏa", phrases: [
@@ -141,15 +141,15 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 106, word: "Up to my ears in", pronunciation: "/ʌp tuː maɪ ɪəz ɪn/", definition: "Bận ngập đầu.", example: "I'm usually up to my ears in work/study.", type: "idiom" },
-      { id: 107, word: "Time-consuming", pronunciation: "/ˈtaɪm.kənˌsjuː.mɪŋ/", definition: "Tốn thời gian.", example: "I find reading long books very time-consuming.", type: "adjective" },
-      { id: 108, word: "On a tight budget", pronunciation: "/ɒn ə taɪt ˈbʌdʒ.ɪt/", definition: "Ngân sách eo hẹp.", example: "I rarely go shopping because I'm on a tight budget.", type: "idiom" },
-      { id: 109, word: "Binge-watch", pronunciation: "/ˈbɪndʒ.wɒtʃ/", definition: "Xem liền tù tì nhiều tập phim.", example: "If I'm tired, I just stay home and binge-watch Netflix.", type: "verb" },
-      { id: 138, word: "Feel under the weather", pronunciation: "/fiːl ˈʌn.dər ðə ˈweð.ər/", definition: "Cảm thấy không khỏe.", example: "If I feel under the weather, I just stay home and rest.", type: "idiom" },
-      { id: 139, word: "Treat myself", pronunciation: "/triːt maɪˈself/", definition: "Tự thưởng cho bản thân.", example: "I usually treat myself to a nice meal on weekends.", type: "phrase" },
-      { id: 140, word: "Strike a balance", pronunciation: "/straɪk ə ˈbæl.əns/", definition: "Cân bằng giữa hai thứ.", example: "I'm trying to strike a balance between using social media and focusing on important tasks.", type: "idiom" },
-      { id: 141, word: "Engaging", pronunciation: "/ɪnˈɡeɪ.dʒɪŋ/", definition: "Thu hút, lôi cuốn.", example: "Short videos are more engaging than long books.", type: "adjective" },
-      { id: 142, word: "Lack motivation", pronunciation: "/læk ˌməʊ.tɪˈveɪ.ʃən/", definition: "Thiếu động lực.", example: "Sometimes I lack motivation to exercise.", type: "phrase" }
+      { id: 106, word: "Up to my ears in", definition: "Bận ngập đầu.", example: "I'm usually up to my ears in work/study.", type: "idiom" },
+      { id: 107, word: "Time-consuming", definition: "Tốn thời gian.", example: "I find reading long books very time-consuming.", type: "adjective" },
+      { id: 108, word: "On a tight budget", definition: "Ngân sách eo hẹp.", example: "I rarely go shopping because I'm on a tight budget.", type: "idiom" },
+      { id: 109, word: "Binge-watch", definition: "Xem liền tù tì nhiều tập phim.", example: "If I'm tired, I just stay home and binge-watch Netflix.", type: "verb" },
+      { id: 138, word: "Feel under the weather", definition: "Cảm thấy không khỏe.", example: "If I feel under the weather, I just stay home and rest.", type: "idiom" },
+      { id: 139, word: "Treat myself", definition: "Tự thưởng cho bản thân.", example: "I usually treat myself to a nice meal on weekends.", type: "phrase" },
+      { id: 140, word: "Strike a balance", definition: "Cân bằng giữa hai thứ.", example: "I'm trying to strike a balance between using social media and focusing on important tasks.", type: "idiom" },
+      { id: 141, word: "Engaging", definition: "Thu hút, lôi cuốn.", example: "Short videos are more engaging than long books.", type: "adjective" },
+      { id: 142, word: "Lack motivation", definition: "Thiếu động lực.", example: "Sometimes I lack motivation to exercise.", type: "phrase" }
     ],
     templateBank: {
       itDepends: {
@@ -244,17 +244,17 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 110, word: "Hustle and bustle", pronunciation: "/ˈhʌs.əl ənd ˈbʌs.əl/", definition: "Sự hối hả và nhộn nhịp.", example: "Unlike the hustle and bustle of big cities, life here is slow-paced.", type: "idiom" },
-      { id: 111, word: "Hospitality", pronunciation: "/ˌhɒs.pɪˈtæl.ə.ti/", definition: "Sự hiếu khách.", example: "My city is famous for the hospitality of the local people.", type: "noun" },
-      { id: 112, word: "Close-knit", pronunciation: "/ˌkləʊsˈnɪt/", definition: "Khăng khít, gắn bó.", example: "My neighbors are very close-knit.", type: "adjective" },
-      { id: 113, word: "Tranquility", pronunciation: "/træŋˈkwɪl.ə.ti/", definition: "Sự yên bình.", example: "I take a stroll around the park to enjoy the tranquility.", type: "noun" },
-      { id: 143, word: "Lively", pronunciation: "/ˈlaɪv.li/", definition: "Sôi động.", example: "Hanoi is a lively city with lots of activities.", type: "adjective" },
-      { id: 144, word: "Vibrant", pronunciation: "/ˈvaɪ.brənt/", definition: "Đầy sức sống, năng động.", example: "Ho Chi Minh City is a vibrant place with a fast-paced lifestyle.", type: "adjective" },
-      { id: 145, word: "Picturesque", pronunciation: "/ˌpɪk.tʃərˈesk/", definition: "Đẹp như tranh vẽ.", example: "Sapa is picturesque with mountains and fog.", type: "adjective" },
-      { id: 146, word: "Laid-back", pronunciation: "/ˌleɪd ˈbæk/", definition: "Thư giãn, thoải mái.", example: "People in my hometown have a laid-back lifestyle.", type: "adjective" },
-      { id: 147, word: "Sense of belonging", pronunciation: "/sens əv bɪˈlɒŋ.ɪŋ/", definition: "Cảm giác thuộc về nơi đó.", example: "I always feel a strong sense of belonging whenever I'm there.", type: "noun phrase" },
-      { id: 148, word: "Born and raised", pronunciation: "/bɔːn ənd reɪzd/", definition: "Sinh ra và lớn lên.", example: "I was born and raised in Da Nang.", type: "phrase" },
-      { id: 149, word: "Best known for", pronunciation: "/best nəʊn fɔːr/", definition: "Nổi tiếng nhất vì...", example: "My city is best known for its beautiful coastline.", type: "phrase" }
+      { id: 110, word: "Hustle and bustle", definition: "Sự hối hả và nhộn nhịp.", example: "Unlike the hustle and bustle of big cities, life here is slow-paced.", type: "idiom" },
+      { id: 111, word: "Hospitality", definition: "Sự hiếu khách.", example: "My city is famous for the hospitality of the local people.", type: "noun" },
+      { id: 112, word: "Close-knit", definition: "Khăng khít, gắn bó.", example: "My neighbors are very close-knit.", type: "adjective" },
+      { id: 113, word: "Tranquility", definition: "Sự yên bình.", example: "I take a stroll around the park to enjoy the tranquility.", type: "noun" },
+      { id: 143, word: "Lively", definition: "Sôi động.", example: "Hanoi is a lively city with lots of activities.", type: "adjective" },
+      { id: 144, word: "Vibrant", definition: "Đầy sức sống, năng động.", example: "Ho Chi Minh City is a vibrant place with a fast-paced lifestyle.", type: "adjective" },
+      { id: 145, word: "Picturesque", definition: "Đẹp như tranh vẽ.", example: "Sapa is picturesque with mountains and fog.", type: "adjective" },
+      { id: 146, word: "Laid-back", definition: "Thư giãn, thoải mái.", example: "People in my hometown have a laid-back lifestyle.", type: "adjective" },
+      { id: 147, word: "Sense of belonging", definition: "Cảm giác thuộc về nơi đó.", example: "I always feel a strong sense of belonging whenever I'm there.", type: "noun phrase" },
+      { id: 148, word: "Born and raised", definition: "Sinh ra và lớn lên.", example: "I was born and raised in Da Nang.", type: "phrase" },
+      { id: 149, word: "Best known for", definition: "Nổi tiếng nhất vì...", example: "My city is best known for its beautiful coastline.", type: "phrase" }
     ],
     topicSections: [
       {
@@ -363,9 +363,9 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 114, word: "Time-efficient", pronunciation: "/ˈtaɪm.ɪˌfɪʃ.ənt/", definition: "Hiệu quả về thời gian.", example: "I prefer shopping online because it's more time-efficient.", type: "adjective" },
-      { id: 115, word: "More into", pronunciation: "/mɔːr ˈɪntuː/", definition: "Thích hơn.", example: "I'm more into A than B.", type: "phrase" },
-      { id: 116, word: "Access better opportunities", pronunciation: "/ˈæk.ses ˈbet.ər ˌɒp.əˈtjuː.nə.tiz/", definition: "Tiếp cận cơ hội tốt hơn.", example: "The city allows me to access better job opportunities.", type: "collocation" }
+      { id: 114, word: "Time-efficient", definition: "Hiệu quả về thời gian.", example: "I prefer shopping online because it's more time-efficient.", type: "adjective" },
+      { id: 115, word: "More into", definition: "Thích hơn.", example: "I'm more into A than B.", type: "phrase" },
+      { id: 116, word: "Access better opportunities", definition: "Tiếp cận cơ hội tốt hơn.", example: "The city allows me to access better job opportunities.", type: "collocation" }
     ]
   },
   {
@@ -385,10 +385,10 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 117, word: "Within walking distance of", pronunciation: "/wɪˈðɪn ˈwɔːkɪŋ ˈdɪstəns əv/", definition: "Trong khoảng cách đi bộ.", example: "My house is within walking distance of my office.", type: "prep. phrase" },
-      { id: 118, word: "Conveniently located", pronunciation: "/kənˈviːniəntli ləʊˈkeɪtɪd/", definition: "Tọa lạc ở vị trí thuận tiện.", example: "My apartment is conveniently located near many restaurants.", type: "adj. phrase" },
-      { id: 119, word: "Residential area", pronunciation: "/ˌrezɪˈdenʃl ˈeəriə/", definition: "Khu dân cư.", example: "I live in a peaceful residential area.", type: "noun phrase" },
-      { id: 120, word: "Easily accessible", pronunciation: "/ˈiːzɪli əkˈsesəbl/", definition: "Dễ tiếp cận.", example: "My favorite coffee shop is easily accessible by bus.", type: "adjective phrase" }
+      { id: 117, word: "Within walking distance of", definition: "Trong khoảng cách đi bộ.", example: "My house is within walking distance of my office.", type: "prep. phrase" },
+      { id: 118, word: "Conveniently located", definition: "Tọa lạc ở vị trí thuận tiện.", example: "My apartment is conveniently located near many restaurants.", type: "adj. phrase" },
+      { id: 119, word: "Residential area", definition: "Khu dân cư.", example: "I live in a peaceful residential area.", type: "noun phrase" },
+      { id: 120, word: "Easily accessible", definition: "Dễ tiếp cận.", example: "My favorite coffee shop is easily accessible by bus.", type: "adjective phrase" }
     ]
   },
 
@@ -423,12 +423,12 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 121, word: "Significantly", pronunciation: "/sɪɡˈnɪf.ɪ.kənt.li/", definition: "Đáng kể.", example: "Sales rose significantly.", type: "adverb" },
-      { id: 122, word: "Slightly", pronunciation: "/ˈslaɪt.li/", definition: "Một chút, nhẹ.", example: "The temperature decreased slightly.", type: "adverb" },
-      { id: 150, word: "Dramatically", pronunciation: "/drəˈmæt.ɪ.kəl.i/", definition: "Đột ngột, ấn tượng.", example: "The number of users grew dramatically.", type: "adverb" },
-      { id: 151, word: "Gradually", pronunciation: "/ˈɡrædʒ.u.ə.li/", definition: "Dần dần, từ từ.", example: "The price increased gradually over the years.", type: "adverb" },
-      { id: 152, word: "Steadily", pronunciation: "/ˈsted.əl.i/", definition: "Đều đặn.", example: "The population grew steadily.", type: "adverb" },
-      { id: 153, word: "Sharply", pronunciation: "/ˈʃɑːp.li/", definition: "Mạnh mẽ, đột ngột.", example: "The rate fell sharply in 2010.", type: "adverb" }
+      { id: 121, word: "Significantly", definition: "Đáng kể.", example: "Sales rose significantly.", type: "adverb" },
+      { id: 122, word: "Slightly", definition: "Một chút, nhẹ.", example: "The temperature decreased slightly.", type: "adverb" },
+      { id: 150, word: "Dramatically", definition: "Đột ngột, ấn tượng.", example: "The number of users grew dramatically.", type: "adverb" },
+      { id: 151, word: "Gradually", definition: "Dần dần, từ từ.", example: "The price increased gradually over the years.", type: "adverb" },
+      { id: 152, word: "Steadily", definition: "Đều đặn.", example: "The population grew steadily.", type: "adverb" },
+      { id: 153, word: "Sharply", definition: "Mạnh mẽ, đột ngột.", example: "The rate fell sharply in 2010.", type: "adverb" }
     ],
     trendReference: {
       increase: { verbs: ["rise", "increase", "grow", "climb", "go up"], nouns: ["a rise", "an increase", "a growth", "a climb", "an upward trend"] },
@@ -523,11 +523,11 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 123, word: "Fell sharply", pronunciation: "/fel ˈʃɑːp.li/", definition: "Giảm mạnh.", example: "The number fell sharply then remained stable.", type: "verb phrase" },
-      { id: 124, word: "Remained stable", pronunciation: "/rɪˈmeɪnd ˈsteɪ.bəl/", definition: "Giữ ổn định.", example: "The data from India remained stable.", type: "verb phrase" },
-      { id: 125, word: "Declined steadily", pronunciation: "/dɪˈklaɪnd ˈsted.əl.i/", definition: "Giảm đều đặn.", example: "The numbers declined steadily from 2000 to 2020.", type: "verb phrase" },
-      { id: 154, word: "Experienced", pronunciation: "/ɪkˈspɪə.ri.ənst/", definition: "Trải qua (dùng trong Structure 3).", example: "The sector experienced a significant decline.", type: "verb" },
-      { id: 155, word: "Witnessed", pronunciation: "/ˈwɪt.nəst/", definition: "Chứng kiến (dùng cho thay đổi đột ngột).", example: "The market witnessed a rapid growth.", type: "verb" }
+      { id: 123, word: "Fell sharply", definition: "Giảm mạnh.", example: "The number fell sharply then remained stable.", type: "verb phrase" },
+      { id: 124, word: "Remained stable", definition: "Giữ ổn định.", example: "The data from India remained stable.", type: "verb phrase" },
+      { id: 125, word: "Declined steadily", definition: "Giảm đều đặn.", example: "The numbers declined steadily from 2000 to 2020.", type: "verb phrase" },
+      { id: 154, word: "Experienced", definition: "Trải qua (dùng trong Structure 3).", example: "The sector experienced a significant decline.", type: "verb" },
+      { id: 155, word: "Witnessed", definition: "Chứng kiến (dùng cho thay đổi đột ngột).", example: "The market witnessed a rapid growth.", type: "verb" }
     ],
     timeReference: {
       point: [
@@ -602,9 +602,9 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 126, word: "Peak at", pronunciation: "/piːk æt/", definition: "Đạt đỉnh tại...", example: "This figure peaked at 45% in 1995.", type: "verb" },
-      { id: 127, word: "Dramatic increase", pronunciation: "/drəˈmæt.ɪk ɪnˈkriːs/", definition: "Sự tăng đột ngột, ấn tượng.", example: "There was a dramatic increase from 5 to 90.", type: "noun phrase" },
-      { id: 128, word: "Remained unchanged", pronunciation: "/rɪˈmeɪnd ʌnˈtʃeɪndʒd/", definition: "Không thay đổi.", example: "The figure remained unchanged at 5 million.", type: "verb phrase" }
+      { id: 126, word: "Peak at", definition: "Đạt đỉnh tại...", example: "This figure peaked at 45% in 1995.", type: "verb" },
+      { id: 127, word: "Dramatic increase", definition: "Sự tăng đột ngột, ấn tượng.", example: "There was a dramatic increase from 5 to 90.", type: "noun phrase" },
+      { id: 128, word: "Remained unchanged", definition: "Không thay đổi.", example: "The figure remained unchanged at 5 million.", type: "verb phrase" }
     ],
     connectorReference: {
       withinSentence: {
@@ -687,8 +687,8 @@ export const allLessons = [
       }
     ],
     vocabulary: [
-      { id: 129, word: "Illustrate", pronunciation: "/ˈɪl.ə.streɪt/", definition: "Minh họa (Paraphrase cho 'show').", example: "The line graph illustrates the changes.", type: "verb" },
-      { id: 130, word: "Proportion", pronunciation: "/prəˈpɔː.ʃən/", definition: "Tỷ lệ (Paraphrase cho 'percentage').", example: "The proportion of people using the Internet.", type: "noun" }
+      { id: 129, word: "Illustrate", definition: "Minh họa (Paraphrase cho 'show').", example: "The line graph illustrates the changes.", type: "verb" },
+      { id: 130, word: "Proportion", definition: "Tỷ lệ (Paraphrase cho 'percentage').", example: "The proportion of people using the Internet.", type: "noun" }
     ],
     essayStructure: {
       introduction: "Paraphrase the task question (1-2 sentences). 'The graph shows…' → 'The line graph illustrates…'. 'changes in…' → 'how X changed / trends in…'",

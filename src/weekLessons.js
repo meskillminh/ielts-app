@@ -41,16 +41,16 @@ export const writingLessonParaphrase = {
     }
   ],
   vocabulary: [
-    { id: 501, word: "illustrate", pronunciation: "/ˈɪl.ə.streɪt/", definition: "minh họa (paraphrase cho 'show')", example: "The chart illustrates energy consumption in 2018.", type: "verb" },
-    { id: 502, word: "compare", pronunciation: "/kəmˈpeər/", definition: "so sánh (dùng khi có 2+ đối tượng)", example: "The line chart compares spending in three countries.", type: "verb" },
-    { id: 503, word: "present", pronunciation: "/prɪˈzent/", definition: "trình bày (paraphrase cho 'show')", example: "The table presents data on healthcare spending.", type: "verb" },
-    { id: 504, word: "expenditure → spending", pronunciation: "/ɪkˈspen.dɪ.tʃər/", definition: "mức chi tiêu", example: "Annual expenditure = yearly spending.", type: "noun" },
-    { id: 505, word: "annual → yearly", pronunciation: "/ˈæn.ju.əl/", definition: "hằng năm (adv: annually = per year)", example: "Annual income rose; yearly income rose.", type: "adj" },
-    { id: 506, word: "per capita", pronunciation: "/pər ˈkæp.ɪ.tə/", definition: "bình quân đầu người (= per person)", example: "Per capita income reached $4,500.", type: "phrase" },
-    { id: 507, word: "turnover / revenue", pronunciation: "/ˈtɜːn.əʊ.vər/", definition: "doanh thu (= sales)", example: "Turnover from cars = revenue from cars = car sales.", type: "noun" },
-    { id: 508, word: "consumption", pronunciation: "/kənˈsʌmp.ʃən/", definition: "sự tiêu thụ (V: be consumed/used)", example: "Electricity consumption rose to 180 kWh.", type: "noun" },
-    { id: 509, word: "production / manufacture", pronunciation: "/prəˈdʌk.ʃən/", definition: "sự sản xuất (V: be produced/made)", example: "Steel production doubled.", type: "noun" },
-    { id: 510, word: "unemployment rate", pronunciation: "/ˌʌn.ɪmˈplɔɪ.mənt reɪt/", definition: "tỷ lệ thất nghiệp (= proportion of jobless people)", example: "The unemployment rate fell to 12%.", type: "phrase" }
+    { id: 501, word: "illustrate", definition: "minh họa (paraphrase cho 'show')", example: "The chart illustrates energy consumption in 2018.", type: "verb" },
+    { id: 502, word: "compare", definition: "so sánh (dùng khi có 2+ đối tượng)", example: "The line chart compares spending in three countries.", type: "verb" },
+    { id: 503, word: "present", definition: "trình bày (paraphrase cho 'show')", example: "The table presents data on healthcare spending.", type: "verb" },
+    { id: 504, word: "expenditure → spending", definition: "mức chi tiêu", example: "Annual expenditure = yearly spending.", type: "noun" },
+    { id: 505, word: "annual → yearly", definition: "hằng năm (adv: annually = per year)", example: "Annual income rose; yearly income rose.", type: "adj" },
+    { id: 506, word: "per capita", definition: "bình quân đầu người (= per person)", example: "Per capita income reached $4,500.", type: "phrase" },
+    { id: 507, word: "turnover / revenue", definition: "doanh thu (= sales)", example: "Turnover from cars = revenue from cars = car sales.", type: "noun" },
+    { id: 508, word: "consumption", definition: "sự tiêu thụ (V: be consumed/used)", example: "Electricity consumption rose to 180 kWh.", type: "noun" },
+    { id: 509, word: "production / manufacture", definition: "sự sản xuất (V: be produced/made)", example: "Steel production doubled.", type: "noun" },
+    { id: 510, word: "unemployment rate", definition: "tỷ lệ thất nghiệp (= proportion of jobless people)", example: "The unemployment rate fell to 12%.", type: "phrase" }
   ],
   paraphraseBank: [
     { object: "📊 ‘Show’ & động từ mở bài", items: ["shows → illustrates", "compares (khi có 2+ đối tượng)", "presents / gives information about", "depicts / provides data on"] },
@@ -224,14 +224,14 @@ export const writingLessonTimeCharts = {
     }
   ],
   vocabulary: [
-    { id: 601, word: "the dominant category", pronunciation: "/ˈdɒm.ɪ.nənt ˈkæt.ə.ɡri/", definition: "nhóm chiếm ưu thế / lớn nhất", example: "Single-car households became the dominant category by 2001.", type: "phrase" },
-    { id: 602, word: "car-free households", pronunciation: "/kɑː friː ˈhaʊs.həʊldz/", definition: "hộ không có ô tô (= households without a car)", example: "Car-free households were the largest group in 1971.", type: "phrase" },
-    { id: 603, word: "it is forecast that", pronunciation: "/ˈfɔː.kɑːst/", definition: "người ta dự báo rằng", example: "It is forecast that car sales will decline.", type: "phrase" },
-    { id: 604, word: "be expected to", pronunciation: "/ɪkˈspek.tɪd/", definition: "được kỳ vọng/dự đoán sẽ", example: "Energy use is expected to fall in 10 years.", type: "phrase" },
-    { id: 605, word: "with the exception of", pronunciation: "/ɪkˈsep.ʃən/", definition: "ngoại trừ (= except for)", example: "All groups fell, with the exception of the 0–14 cohort.", type: "phrase" },
-    { id: 606, word: "remain the dominant", pronunciation: "/rɪˈmeɪn/", definition: "vẫn duy trì là nhóm lớn nhất", example: "The 65+ group is predicted to remain the largest.", type: "phrase" },
-    { id: 607, word: "household", pronunciation: "/ˈhaʊs.həʊld/", definition: "hộ gia đình", example: "Two-car households rose to 30%.", type: "noun" },
-    { id: 608, word: "cohort / age group", pronunciation: "/ˈkəʊ.hɔːt/", definition: "nhóm (tuổi)", example: "The 65-and-over cohort remained the largest.", type: "noun" }
+    { id: 601, word: "the dominant category", definition: "nhóm chiếm ưu thế / lớn nhất", example: "Single-car households became the dominant category by 2001.", type: "phrase" },
+    { id: 602, word: "car-free households", definition: "hộ không có ô tô (= households without a car)", example: "Car-free households were the largest group in 1971.", type: "phrase" },
+    { id: 603, word: "it is forecast that", definition: "người ta dự báo rằng", example: "It is forecast that car sales will decline.", type: "phrase" },
+    { id: 604, word: "be expected to", definition: "được kỳ vọng/dự đoán sẽ", example: "Energy use is expected to fall in 10 years.", type: "phrase" },
+    { id: 605, word: "with the exception of", definition: "ngoại trừ (= except for)", example: "All groups fell, with the exception of the 0–14 cohort.", type: "phrase" },
+    { id: 606, word: "remain the dominant", definition: "vẫn duy trì là nhóm lớn nhất", example: "The 65+ group is predicted to remain the largest.", type: "phrase" },
+    { id: 607, word: "household", definition: "hộ gia đình", example: "Two-car households rose to 30%.", type: "noun" },
+    { id: 608, word: "cohort / age group", definition: "nhóm (tuổi)", example: "The 65-and-over cohort remained the largest.", type: "noun" }
   ],
   essayStructure: {
     introduction: "Paraphrase đề bài: nêu loại biểu đồ + đối tượng + khoảng thời gian. VD: 'The bar chart compares the proportion of households owning no car, one car or two cars in a European country between 1971 and 2001.'",
@@ -311,16 +311,16 @@ export const writingLessonComparison = {
     { id: 66, name: "Phần trăm – biểu đồ tròn", formula: "[Đối tượng] + account for / constitute / make up / occupy + X% of the total (+ N).", example: "International students make up 20% of the total student population." }
   ],
   vocabulary: [
-    { id: 6601, word: "respectively", pronunciation: "/rɪˈspektɪvli/", definition: "lần lượt là", example: "Male and female rates were 8% and 5% respectively.", type: "adv" },
-    { id: 6602, word: "the former / the latter", pronunciation: "/ˈfɔːmə/ /ˈlætə/", definition: "cái trước / cái sau (đã nhắc)", example: "90% for the former and 10% for the latter.", type: "phrase" },
-    { id: 6603, word: "far exceed / greatly surpass", pronunciation: "/ɪkˈsiːd/", definition: "vượt xa (con số/lượng)", example: "The number of girls dancing far exceeded that of boys.", type: "verb" },
-    { id: 6604, word: "outnumber", pronunciation: "/ˌaʊtˈnʌmbə/", definition: "đông hơn (người/đếm được)", example: "Female participants outnumbered their male counterparts in three out of four activities.", type: "verb" },
-    { id: 6605, word: "the dominant / primary category", pronunciation: "/ˈdɒmɪnənt/", definition: "nhóm chiếm ưu thế, chủ yếu", example: "Dancing was the dominant cultural activity among Australian girls.", type: "phrase" },
-    { id: 6606, word: "standing in stark contrast to", pronunciation: "/stɑːk ˈkɒntrɑːst/", definition: "ngược lại hoàn toàn với", example: "25% of girls enjoyed dancing, standing in stark contrast to only 2% of boys.", type: "phrase" },
-    { id: 6607, word: "the reverse was true for", pronunciation: "/rɪˈvɜːs/", definition: "điều ngược lại đúng với...", example: "The reverse was true for boys, who preferred musical instruments.", type: "phrase" },
-    { id: 6608, word: "their male/female counterparts", pronunciation: "/ˈkaʊntəpɑːts/", definition: "những người cùng vai (giới còn lại)", example: "Girls were more active than their male counterparts.", type: "phrase" },
-    { id: 6609, word: "account for", pronunciation: "/əˈkaʊnt fɔː/", definition: "chiếm (bao nhiêu %)", example: "Agriculture accounts for 15% of the total land use.", type: "phrase" },
-    { id: 6610, word: "as opposed to", pronunciation: "/əˈpəʊzd/", definition: "trái ngược với", example: "90% were women, as opposed to a mere 10% who were men.", type: "phrase" }
+    { id: 6601, word: "respectively", definition: "lần lượt là", example: "Male and female rates were 8% and 5% respectively.", type: "adv" },
+    { id: 6602, word: "the former / the latter", definition: "cái trước / cái sau (đã nhắc)", example: "90% for the former and 10% for the latter.", type: "phrase" },
+    { id: 6603, word: "far exceed / greatly surpass", definition: "vượt xa (con số/lượng)", example: "The number of girls dancing far exceeded that of boys.", type: "verb" },
+    { id: 6604, word: "outnumber", definition: "đông hơn (người/đếm được)", example: "Female participants outnumbered their male counterparts in three out of four activities.", type: "verb" },
+    { id: 6605, word: "the dominant / primary category", definition: "nhóm chiếm ưu thế, chủ yếu", example: "Dancing was the dominant cultural activity among Australian girls.", type: "phrase" },
+    { id: 6606, word: "standing in stark contrast to", definition: "ngược lại hoàn toàn với", example: "25% of girls enjoyed dancing, standing in stark contrast to only 2% of boys.", type: "phrase" },
+    { id: 6607, word: "the reverse was true for", definition: "điều ngược lại đúng với...", example: "The reverse was true for boys, who preferred musical instruments.", type: "phrase" },
+    { id: 6608, word: "their male/female counterparts", definition: "những người cùng vai (giới còn lại)", example: "Girls were more active than their male counterparts.", type: "phrase" },
+    { id: 6609, word: "account for", definition: "chiếm (bao nhiêu %)", example: "Agriculture accounts for 15% of the total land use.", type: "phrase" },
+    { id: 6610, word: "as opposed to", definition: "trái ngược với", example: "90% were women, as opposed to a mere 10% who were men.", type: "phrase" }
   ],
   essayStructure: {
     introduction: "Paraphrase đề bằng 1 trong 2 cách. CÁCH 1 (tìm đơn vị): The [unit: percentage/proportion/number/amount] of + [main subject] + [chi tiết] + [thời gian]. CÁCH 2 (synonyms + word form): household = family; expenditure = spending; show = illustrate = detail. VD: 'The given pie charts detail the percentage of money spent on five household sectors in Japan and Malaysia in 2010.'",

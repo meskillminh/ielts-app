@@ -1,5 +1,6 @@
 // Turns a lesson from src/lessons.js into the markdown that BookEntry lays out as pages
 import { toBlocks } from './bookUtils.js'
+import { ipaOf } from './sayText.js'
 import { getReferenceSections } from './referenceMeta.js'
 
 const ART = {
@@ -136,7 +137,7 @@ function wholeLesson(l) {
   out.push(...getReferenceSections(l).flatMap(s => SECTIONS[s.id](l)))
   if (l.vocabulary?.length) {
     out.push('### Target vocabulary', table(['Word', 'Meaning', 'Example'], l.vocabulary.map(v => [
-      [`[${cell(v.word)}](#say)`, v.pronunciation && cell(v.pronunciation), v.type && `(${cell(v.type)})`].filter(Boolean).join(' '),
+      [`[${cell(v.word)}](#say)`, ipaOf(v.word) && `/${ipaOf(v.word)}/`, v.type && `(${cell(v.type)})`].filter(Boolean).join(' '),
       cell(v.definition), cell(v.example)])))
   }
   out.push(...(l.exercises || []).flatMap(x => [`### ${bare(x.title)}`, lines(x.instructions),

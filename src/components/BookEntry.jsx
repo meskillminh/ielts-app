@@ -7,13 +7,15 @@ import PracticeMap from './PracticeMap'
 import RunningHead from './RunningHead'
 import { fmtDate, headline, isModel, toPages } from './bookUtils'
 import { play, stop } from './speech'
+import { headingSentence, remarkSay } from './sayText'
 
 const PROMPT = /speaking (prompt|question)|follow-up questions|homework/i
 const CORRECTIONS = /less natural|original|^wrong/i
 
 const textOf = (node) => (node.value ?? (node.children || []).map(textOf).join(''))
 
-function ListenButton({ text, dialogue }) {
+// small: only the speaker icon, placed after a sentence
+function ListenButton({ text, dialogue, small }) {
   const [playing, setPlaying] = useState(false)
   useEffect(() => () => stop(), [])
 
@@ -21,6 +23,14 @@ function ListenButton({ text, dialogue }) {
     if (playing) { stop(); return }
     play(text, { dialogue, onEnd: () => setPlaying(false) })
     setPlaying(true)
+  }
+  if (small) {
+    return (
+      <button type="button" className="book-hear" aria-pressed={playing} title={playing ? 'Stop' : 'Listen'}
+        aria-label={`${playing ? 'Stop' : 'Listen'}: ${text.slice(0, 60)}`} onClick={toggle}>
+        <Icon name="speaker" size={15} />
+      </button>
+    )
   }
   return (
     <button type="button" className="daily-listen" onClick={toggle}>
@@ -66,8 +76,8 @@ export default function BookEntry({ entry, back, action, opener = true }) {
       if (/^(note|core principle)/i.test(text)) return <aside className="daily-note">{children}</aside>
       return <ModelAnswer text={text} hidden={hidden}>{children}</ModelAnswer>
     },
-    // [word](#say) is a word that can be heard
-    a: ({ href, children }) => (href === '#say'
+    // [word](#say) is a word that can be heard. remarkSay adds #listen after each full sentence
+    a: ({ href, children, 'data-say': say }) => (href === '#listen' ? <ListenButton text={say} small /> : href === '#say'
       ? <button type="button" className="book-say" onClick={() => play(String(children))}><Icon name="speaker" size={15} /><span>{children}</span></button>
       : <a href={href}>{children}</a>),
     img: ({ src, alt }) => <PracticeMap name={src.replace('#map-', '')} title={alt} />,
@@ -90,20 +100,24 @@ export default function BookEntry({ entry, back, action, opener = true }) {
     },
   }), [hidden, checks, entry.id])
 
-  const md = (body) => <Markdown remarkPlugins={[remarkGfm]} components={components}>{body}</Markdown>
+  const md = (body) => <Markdown remarkPlugins={[remarkGfm, remarkSay]} components={components}>{body}</Markdown>
   const hasModel = entry.blocks.some(b => isModel(b) || (/^>/m.test(b.body) && !/^>\s*\**(note|core)/im.test(b.body)))
   const jumps = entry.blocks.filter(b => b.level === 3)
   const pages = toPages(entry.blocks)
   const { over, main } = headline(entry)
 
+  // Inside a text that has one Listen button for the whole, its sentences don't get their own
+  const whole = (body) => <Markdown remarkPlugins={[remarkGfm]} components={components}>{body}</Markdown>
+
   const block = (b) => {
+    const question = headingSentence(b.heading)
     const Heading = `h${Math.max(2, b.level - 1)}`
     return (
       <section key={b.id} id={`${entry.id}-${b.id}`} className={`daily-block level-${b.level} ${PROMPT.test(b.heading) ? 'daily-prompt' : ''}`}>
-        {b.heading && b.heading !== 'Script' && <Heading>{b.heading}</Heading>}
-        {b.heading === 'Script' ? <><ListenButton text={b.body} dialogue /><details className="book-answers"><summary>Show the script</summary>{md(b.body)}</details></>
+        {b.heading && b.heading !== 'Script' && <Heading>{b.heading}{question && <ListenButton text={question} small />}</Heading>}
+        {b.heading === 'Script' ? <><ListenButton text={b.body} dialogue /><details className="book-answers"><summary>Show the script</summary>{whole(b.body)}</details></>
           : b.heading === 'Answers' ? <details className="book-answers"><summary>Check your answers</summary>{md(b.body)}</details>
-          : isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{md(b.body)}</ModelAnswer> : md(b.body)}
+          : isModel(b) ? <ModelAnswer text={b.body} hidden={hidden}>{whole(b.body)}</ModelAnswer> : md(b.body)}
       </section>
     )
   }
