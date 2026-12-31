@@ -25,3 +25,5 @@ Each lesson is laid out as book pages. The illustration is picked from words in 
 (see `RULES` in `src/components/Watercolor.jsx`), so use a title that names the topic.
 
 After adding a lesson, add IPA for its new words and record it: see `tools/audio/README.md`.
+
+After pushing, check that the update is marked Published at https://app.netlify.com/projects/pmpfenglish/deploys. "Skipped" means Netlify did not publish it.
