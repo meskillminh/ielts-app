@@ -1,6 +1,6 @@
 # Developer Handoff — IELTS Target 6.5 UX Improvements
 
-**App:** `pmpfenglish.netlify.app` · React 19 + Vite · single-page, dark theme
+**App:** `meskillminh.github.io/ielts-app` · React 19 + Vite · single-page, dark theme
 **Audience:** Vietnamese learners, mobile-first
 **Reviewed against codebase:** Jun 7, 2026
 

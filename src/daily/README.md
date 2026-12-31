@@ -26,4 +26,4 @@ Each lesson is laid out as book pages. The illustration is picked from words in 
 
 After adding a lesson, add IPA for its new words and record it: see `tools/audio/README.md`.
 
-After pushing, check that the update is marked Published at https://app.netlify.com/projects/pmpfenglish/deploys. "Skipped" means Netlify did not publish it.
+After pushing, GitHub Actions publishes the site (`.github/workflows/pages.yml`) to https://meskillminh.github.io/ielts-app/. Check that the "Publish site" run passed.
