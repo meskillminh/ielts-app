@@ -14,7 +14,7 @@ MAN, WOMAN = 'am_michael', 'af_heart'
 SPEED = {'word': 0.9, 'answer': 0.95, 'script': 0.95}
 WOMEN = {'Woman', 'Mia', 'Officer', 'Interviewer', 'Adviser'}
 VIETNAMESE = re.compile('[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽềếểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]', re.I)
-SAY = [(r'Hà Giang', 'Ha Zahng'), (r'Đà Lạt', 'Dah Laht'), (r'\bsb\b', 'somebody'), (r'\bsth\b', 'something'), (r'\+ V\b', ''), (r'\(V-ing\)', ''), (r'\(noun\)', ''), (r'\bkWh\b', 'kilowatt hours')]
+SAY = [(r'Hà Giang', 'Ha Zahng'), (r'Đà Lạt', 'Dah Laht'), (r'\bVND\b', 'V.N.D.'), (r'\bsb\b', 'somebody'), (r'\bsth\b', 'something'), (r'\+ V\b', ''), (r'\(V-ing\)', ''), (r'\(noun\)', ''), (r'\bkWh\b', 'kilowatt hours')]
 
 def clean(text):
     text = re.sub(r'\([^)]*\)', lambda m: '' if VIETNAMESE.search(m[0]) else m[0], text)
